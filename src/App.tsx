@@ -261,14 +261,13 @@ export default function App() {
               <div className="flex flex-col items-center text-center">
                 
                 {/* Visual Icon */}
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 shadow-lg ${
-                  downloadSuccess ? 'bg-emerald-500/20 text-emerald-400' : 'bg-m3-primaryContainer/40 text-m3-primary'
-                }`}>
-                  {downloadSuccess ? (
-                    <CheckCircle2 className="w-8 h-8" />
-                  ) : (
-                    <Download className="w-8 h-8" />
-                  )}
+                <div className={`w-24 h-24 rounded-2xl flex items-center justify-center mb-4 shadow-lg `}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}logo_icon.svg`}
+                    className="w-full h-full object-contain select-none"
+                    referrerPolicy="no-referrer"
+                    alt="Solas Logo"
+                  />
                 </div>
 
                 {/* Header */}

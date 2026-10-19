@@ -2,6 +2,7 @@ import React, { useState, memo } from 'react';
 import { motion } from 'motion/react';
 import { Heart, Send, QrCode } from 'lucide-react';
 import GameButton from './GameButton';
+import GameCard from "@/src/components/GameCard.tsx";
 
 function SupportComponent() {
   const [, setQrError] = useState(false);
@@ -59,9 +60,6 @@ function SupportComponent() {
                   className="w-full h-full object-contain select-none" 
                   referrerPolicy="no-referrer"
                 />
-
-                {/* Scan Overlay Effect */}
-                <div className="absolute inset-x-0 h-0.5 bg-m3-primary shadow-[0_0_8px_#D0BCFF] animate-[bounce_3s_ease-in-out_infinite]" />
               </div>
 
               <span className="text-[10px] font-mono tracking-widest text-m3-primary uppercase flex items-center gap-1.5">
@@ -77,7 +75,7 @@ function SupportComponent() {
             </h3>
             
             <p className="text-[#cac4d0] text-m leading-relaxed max-w-xl">
-              Разработка <span className="font-semibold text-white">Solas</span> : независимый шаг к созданию совершенных условий для геймдева. Мы пишем высокопроизводительный, полностью бесплатный движок на .NET 10.
+              Разработка <span className="font-semibold text-white">Solas</span> – независимый шаг к созданию совершенных условий для геймдева. Мы пишем высокопроизводительный, полностью бесплатный движок на .NET 10.
             </p>
             <p className="text-[#cac4d0] text-m leading-relaxed max-w-xl">
               Ваши пожертвования мотивируют нас и помогают быстрее выпускать обновления и писать документацию, внесите свой вклад в open-source и станьте частью комьюнити.
@@ -103,37 +101,8 @@ function SupportComponent() {
         </div>
 
         {/* BOTTOM SECTION: Social Network Blob Card */}
-        <div className="max-w-4xl mx-auto text-center" id="social-networks-container">
-          
-          {/* Big Expressive Blob like the main demo stand */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            whileHover={{ 
-              scale: 1.015,
-              y: -3,
-              borderColor: 'rgba(208, 188, 255, 0.35)',
-              boxShadow: '0 25px 50px rgba(0,0,0,0.45), 0 0 40px rgba(208, 188, 255, 0.08)'
-            }}
-            transition={{ type: 'spring', stiffness: 200, damping: 22 }}
-            className="p-8 md:p-12 rounded-2xl m3-glass border border-white/10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 transition-[border-color,box-shadow] duration-300 shadow-2xl"
-          >
-            {/* Background glowing shape matching "Демо-стенд" style */}
-            <div className="absolute inset-x-0 bottom-0 top-1/2 bg-gradient-to-t from-m3-primaryContainer/20 to-transparent pointer-events-none z-0" />
-            
-            {/* Decorative ambient glow behind the text */}
-            <div 
-              className="absolute left-[-5%] top-[-20%] w-56 h-56 rounded-full pointer-events-none"
-              style={{
-                background: 'radial-gradient(circle, rgba(208, 188, 255, 0.16) 0%, rgba(208, 188, 255, 0.04) 40%, transparent 70%)',
-              }}
-            />
-
+        <GameCard className="max-w-4xl mx-auto text-center md:flex-row items-center justify-between items-center p-12" id="social-networks-container">
             <div className="text-left relative z-10 max-w-lg">
-              <span className="text-[10px] font-mono text-m3-primary font-bold uppercase tracking-widest block mb-2">
-                СВЯЗЬ И ОБЩЕНИЕ
-              </span>
               <h3 className="font-display font-semibold text-2xl md:text-3xl text-white mb-2">
                 Соцсети проекта
               </h3>
@@ -152,11 +121,6 @@ function SupportComponent() {
               title="Открыть Telegram канал"
               id="telegram-channel-button"
             >
-              {/* Outer Orbit Ring (spinning and expanding on group hover) */}
-              <div className="absolute -inset-2.5 border border-dashed border-sky-400/30 rounded-full group-hover:animate-[spin_8s_linear_infinite] group-hover:scale-110 transition-all duration-300 pointer-events-none" />
-              
-              {/* Actual Background Circle (handles styling, scales up on hover) */}
-              <div className="absolute inset-0 bg-[#229ED9] rounded-full shadow-[0_8px_32px_rgba(34,158,217,0.35)] group-hover:scale-105 group-hover:shadow-[0_12px_40px_rgba(34,158,217,0.5)] transition-all duration-300 border border-white/10" />
 
               {/* Icon Content (rotates and scales slightly) */}
               <div className="relative z-10 text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
@@ -165,18 +129,15 @@ function SupportComponent() {
                     src={`${import.meta.env.BASE_URL}telegram.png`} 
                     alt="Telegram" 
                     onError={() => setTgError(true)} 
-                    className="w-8 h-8 object-contain select-none" 
+                    className="w-16 h-16 object-contain select-none"
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <Send className="w-7 h-7 rotate-[15deg] translate-x-[-1px] translate-y-[1px] fill-white text-white" />
+                  <Send className="w-16 h-16 rotate-[15deg] translate-x-[-1px] translate-y-[1px] fill-white text-white" />
                 )}
               </div>
             </motion.a>
-
-          </motion.div>
-          
-        </div>
+        </GameCard>
 
       </div>
     </section>
