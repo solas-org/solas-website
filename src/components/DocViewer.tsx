@@ -293,7 +293,7 @@ function DocViewerComponent() {
       <div className="grid grid-cols-1 md:grid-cols-12 relative gap-6 md:gap-8">
         {/* LEFT SIDE: Sidebar Navigation - col-span-3 */}
         <aside className={`
-          fixed md:sticky md:top-24 left-0 z-30 w-[280px] md:w-auto md:col-span-3 p-4 sm:p-5 m3-glass border border-white/10 rounded-2xl md:rounded-2xl transition-transform duration-300 transform md:transform-none flex flex-col md:h-fit md:max-h-[calc(100vh-120px)] inset-y-0 md:inset-y-auto
+          fixed md:sticky md:top-24 left-0 z-30 w-[280px] md:w-auto md:col-span-3 p-4 sm:p-5 m3-glass rounded-2xl md:rounded-2xl transition-transform duration-300 transform md:transform-none flex flex-col md:h-fit md:max-h-[calc(100vh-120px)] inset-y-0 md:inset-y-auto
           ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `} id="docs-sidebar-panel">
 
@@ -391,7 +391,7 @@ function DocViewerComponent() {
             <div
               ref={contentContainerRef}
               style={{ minHeight: containerMinHeight ? `${containerMinHeight}px` : undefined }}
-              className="p-6 md:p-10 rounded-2xl m3-glass border border-white/5 shadow-xl relative min-h-[500px] overflow-hidden transition-[min-height] duration-300 ease-out"
+              className="p-6 md:p-10 rounded-2xl m3-glass shadow-xl relative min-h-[500px] overflow-hidden transition-[min-height] duration-300 ease-out"
             >
 
               <AnimatePresence mode="wait">

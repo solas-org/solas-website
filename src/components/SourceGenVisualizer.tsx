@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, memo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Cpu, Zap, Binary, CheckCircle2, RefreshCw, FileText, ArrowRight, Copy, Check } from 'lucide-react';
+import { Cpu, Zap, Binary, RefreshCw, FileText, ArrowRight, Copy, Check } from 'lucide-react';
 import GameCard from './GameCard';
 import GameButton from './GameButton';
 import { SOURCE_GEN_HIGHLIGHTED } from './sourceGenHighlighted';
@@ -208,7 +208,7 @@ function SourceGenVisualizerComponent() {
     if (isCompiling) return;
     setIsCompiling(true);
     setCompileProgress(0);
-    
+
     timerRef.current = window.setInterval(() => {
       setCompileProgress(prev => {
         if (prev >= 100) {
@@ -233,7 +233,7 @@ function SourceGenVisualizerComponent() {
   return (
     <section className="py-20 md:py-24 relative overflow-hidden" id="sourcegen-visualizer-section">
       <div className="max-w-6xl mx-auto px-4 relative z-10">
-        
+
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-4 tracking-tight">
@@ -246,7 +246,7 @@ function SourceGenVisualizerComponent() {
 
         {/* Core Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
+
           {/* LEFT PANEL: Interactive Controls & Theory (col-span-5) */}
           <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
@@ -261,10 +261,10 @@ function SourceGenVisualizerComponent() {
                     <button
                       key={f.id}
                       onClick={() => setActiveFeatureId(f.id)}
-                      className={`p-4 rounded-2xl border-2 text-left transition-all ${
+                      className={`p-4 rounded-2xl text-left transition-all ${
                         isActive
-                          ? 'border-m3-primary bg-m3-primaryContainer/70 shadow-[0_4px_20px_rgba(208,188,255,0.15)] text-white'
-                          : 'border-white/5 bg-[var(--color-m3-surface,#141218)]/60 text-[#cac4d0] hover:bg-[var(--color-m3-surface,#141218)] hover:border-m3-secondary/60'
+                          ? 'bg-m3-primaryContainer/70 text-white'
+                          : 'bg-[var(--color-m3-surface,#141218)]/60 text-[#cac4d0] hover:bg-[var(--color-m3-surface,#141218)]'
                       } cursor-pointer`}
                     >
                       <div className="flex items-center gap-3">
@@ -289,13 +289,13 @@ function SourceGenVisualizerComponent() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.3 }}
-                  className="p-5 rounded-2xl m3-glass border-2 border-white/5 space-y-3.5"
+                  className="p-5 rounded-2xl m3-glass space-y-3.5"
                 >
 
                   <ul className="space-y-2.5">
                     {activeFeature.details.map((detail, idx) => (
                       <li key={idx} className="text-xs text-[#cac4d0] flex items-start gap-2.5 leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <span className="w-4 h-4 shrink-0 mt-0.5">•</span>
                         <span>{detail}</span>
                       </li>
                     ))}
@@ -305,7 +305,7 @@ function SourceGenVisualizerComponent() {
             </div>
 
             {/* Simulated compilation triggers */}
-            <div className="p-4 bg-[var(--color-m3-surface,#141218)]/40 backdrop-blur-md rounded-2xl border-2 border-white/10 flex items-center justify-between gap-4 mt-4">
+            <div className="p-4 bg-[var(--color-m3-surface,#141218)]/40 backdrop-blur-md rounded-2xl flex items-center justify-between gap-4 mt-4">
               <div className="flex-1">
                 <div className="flex justify-between items-center text-[12px] font-mono text-slate-400 mb-1.5">
                   <span className={isCompiling ? "text-m3-primary animate-pulse" : "text-emerald-400"}>
@@ -313,9 +313,9 @@ function SourceGenVisualizerComponent() {
                   </span>
                 </div>
                 <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
-                  <motion.div 
+                  <motion.div
                     animate={{ width: isCompiling ? `${compileProgress}%` : '0%' }}
-                    className="h-full bg-m3-primary rounded-full shadow-[0_0_8px_rgba(208,188,255,0.8)]"
+                    className="h-full bg-m3-primary rounded-full"
                   />
                 </div>
               </div>
@@ -334,20 +334,10 @@ function SourceGenVisualizerComponent() {
           {/* RIGHT PANEL: Code Generator Flow (col-span-7) */}
           <GameCard id="generator-code-panel" accent="primary" className="lg:col-span-7 flex flex-col justify-between">
             <div className="h-full flex flex-col">
-              
-              {/* Header inside Panel */}
-              <div className="flex justify-between items-center mb-4">
-                <span className="text-xs font-mono font-bold text-m3-primary uppercase">
-                  РАБОТА SOURCE GENERATORS В C#
-                </span>
-                <span className="text-[10px] font-mono text-slate-400">
-                  Мгновенный кодосинтез до компиляции сборки
-                </span>
-              </div>
 
               {/* Simplified visual pipeline of generation */}
-              <div className="grid grid-cols-1 md:grid-cols-11 gap-2.5 items-center mb-6 py-4 bg-[var(--color-m3-surface,#141218)]/50 rounded-2xl border-2 border-white/5 px-4 text-center">
-                
+              <div className="grid grid-cols-1 md:grid-cols-11 gap-2.5 items-center mb-6 py-4 bg-[var(--color-m3-surface,#141218)]/50 rounded-2xl px-4 text-center">
+
                 {/* Node 1: Clear C# code input */}
                 <div className="md:col-span-3 p-2.5 rounded-xl bg-white/3 border-2 border-white/5 flex flex-col items-center">
                   <FileText className="w-6 h-6 text-slate-300 mb-1" />
@@ -386,9 +376,9 @@ function SourceGenVisualizerComponent() {
 
               {/* Dual Code Panel comparison layout - Stacked horizontal 2-row format */}
               <div className="flex flex-col gap-4 flex-1">
-                
+
                 {/* Visualizer C# Source Code tab (Row 1) */}
-                <div className="flex flex-col rounded-2xl overflow-hidden border border-white/10 bg-[var(--color-m3-surface,#141218)]/85 backdrop-blur-md relative group/code shadow-xl">
+                <div className="flex flex-col rounded-2xl overflow-hidden bg-[var(--color-m3-surface,#141218)]/85 backdrop-blur-md relative group/code">
 
                   <div className="bg-[var(--color-m3-surface,#1c1a22)] px-3.5 py-2 border-b border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400 select-none pr-10">
                     <span className="flex items-center gap-2">
@@ -404,7 +394,7 @@ function SourceGenVisualizerComponent() {
                 </div>
 
                 {/* Visualizer C# Generated Code output (Row 2) */}
-                <div className="flex flex-col rounded-2xl overflow-hidden border border-emerald-500/20 bg-[var(--color-m3-surface,#141218)]/90 backdrop-blur-md relative group/code shadow-xl">
+                <div className="flex flex-col rounded-2xl overflow-hidden bg-[var(--color-m3-surface,#141218)]/90 backdrop-blur-md relative group/code">
 
                   <div className="bg-[var(--color-m3-surface,#1c1a22)] px-3.5 py-2 border-b border-emerald-500/15 flex items-center justify-between text-[11px] font-mono text-slate-400 select-none pr-10">
                     <span className="flex items-center gap-2">

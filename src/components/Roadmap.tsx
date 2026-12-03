@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback, memo } from 'react';
+import React, { useState, useRef, useCallback, useEffect, memo } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ROADMAP_MODULES } from '../data';
@@ -8,8 +8,11 @@ import { RoadmapModule } from '../types';
 function RoadmapComponent() {
   const [hoveredModuleId, setHoveredModuleId] = useState<string | null>(null);
   const [clickedModule, setClickedModule] = useState<RoadmapModule | null>(null);
+  const [descMaxHeight, setDescMaxHeight] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const descMeasureRef = useRef<HTMLDivElement>(null);
 
-  // Grab-to-scroll horizontal container logic
+  // Grab-to-scroll horizontal container logic (mobile only)
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
@@ -24,24 +27,27 @@ function RoadmapComponent() {
   const scrollSpeedRef = useRef<number>(0);
   const rafIdRef = useRef<number | null>(null);
 
-  // Coordinates for popup portal
-  const [popupCoords, setPopupCoords] = useState<{ top: number; left: number } | null>(null);
+  // Detect mobile
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
-  // Calculate popup position on hover without continuous RAF loop
-  const updatePopupPosition = useCallback((moduleId: string) => {
-    const ballEl = document.getElementById(`roadmap-ball-${moduleId}`);
-    if (!ballEl) return;
-    const ballRect = ballEl.getBoundingClientRect();
-    setPopupCoords({
-      top: ballRect.top - 12,
-      left: ballRect.left + ballRect.width / 2,
-    });
+  // Calculate max description height on mount
+  useEffect(() => {
+    if (descMeasureRef.current) {
+      const heights = Array.from(descMeasureRef.current.children).map(child =>
+        child.getBoundingClientRect().height
+      );
+      setDescMaxHeight(Math.max(...heights) + 8); // +8 for padding
+    }
   }, []);
 
   const handleModuleMouseEnter = (moduleId: string) => {
     if (isDragging) return;
     setHoveredModuleId(moduleId);
-    updatePopupPosition(moduleId);
   };
 
   const handleModuleMouseLeave = () => {
@@ -62,6 +68,7 @@ function RoadmapComponent() {
   };
 
   const handleContainerMouseMove = (e: React.MouseEvent) => {
+    if (!isMobile) return;
     if (!scrollRef.current || !containerRef.current || isDragging) {
       scrollSpeedRef.current = 0;
       return;
@@ -87,12 +94,14 @@ function RoadmapComponent() {
   };
 
   const handleContainerMouseLeave = () => {
+    if (!isMobile) return;
     scrollSpeedRef.current = 0;
     setIsDragging(false);
     setOverscrollX(0);
   };
 
   const handleMouseDown = (e: React.MouseEvent) => {
+    if (!isMobile) return;
     if (!scrollRef.current) return;
     setIsDragging(true);
     setHoveredModuleId(null); // Hide popup when dragging
@@ -103,11 +112,13 @@ function RoadmapComponent() {
   };
 
   const handleMouseUp = () => {
+    if (!isMobile) return;
     setIsDragging(false);
     setOverscrollX(0);
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isMobile) return;
     if (!isDragging || !scrollRef.current) return;
     e.preventDefault();
     const x = e.pageX - scrollRef.current.offsetLeft;
@@ -143,17 +154,15 @@ function RoadmapComponent() {
     ? (lastCompletedIndex / (ROADMAP_MODULES.length - 1)) * 100
     : 0;
 
-  const activeHoveredModule = ROADMAP_MODULES.find(m => m.id === hoveredModuleId);
-
   return (
-    <section 
+    <section
       ref={containerRef}
-      onMouseMove={handleContainerMouseMove}
-      onMouseLeave={handleContainerMouseLeave}
+      onMouseMove={isMobile ? handleContainerMouseMove : undefined}
+      onMouseLeave={isMobile ? handleContainerMouseLeave : undefined}
       className="py-16 md:py-24 relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4">
-        
+
         {/* Section Header */}
         <div className="text-center mb-6">
           <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-2 tracking-tight">
@@ -164,31 +173,40 @@ function RoadmapComponent() {
           </p>
         </div>
 
+        {/* Hidden measurement div for description heights */}
+        <div ref={descMeasureRef} className="fixed inset-x-0 -top-40 pointer-events-none opacity-0" aria-hidden="true">
+          {ROADMAP_MODULES.map(module => (
+            <div key={module.id} className="text-center text-xs text-[#cac4d0]/70 leading-relaxed w-52">
+              {module.description}
+            </div>
+          ))}
+        </div>
+
         {/* ROADMAP TIMELINE WRAPPER */}
         <div className="relative pt-0 pb-8 px-2" id="roadmap-timeline-wrapper">
-          
-          {/* Scroll Container with grab-to-scroll */}
+
+          {/* Scroll Container - grab-to-scroll only on mobile */}
           <div
             ref={scrollRef}
-            onMouseDown={handleMouseDown}
-            onMouseLeave={handleMouseUp}
-            onMouseUp={handleMouseUp}
-            onMouseMove={handleMouseMove}
+            onMouseDown={isMobile ? handleMouseDown : undefined}
+            onMouseLeave={isMobile ? handleMouseUp : undefined}
+            onMouseUp={isMobile ? handleMouseUp : undefined}
+            onMouseMove={isMobile ? handleMouseMove : undefined}
             onScroll={() => setHoveredModuleId(null)}
-            className={`overflow-x-auto overflow-y-visible -px-40 pt-5 scroll-smooth select-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] relative ${
-              isDragging ? 'cursor-grabbing' : 'cursor-grab'
+            className={`overflow-x-auto overflow-y-visible -px-40 pt-5 scroll-smooth select-none relative ${
+              isMobile && isDragging ? 'cursor-grabbing' : isMobile ? 'cursor-grab' : ''
             }`}
           >
             {/* Inner stretchy container */}
-            <motion.div 
+            <motion.div
               className="relative flex gap-x-3 py-4 min-w-max"
               animate={{ x: overscrollX }}
               transition={isDragging ? { type: 'tween', duration: 0 } : { type: 'spring', stiffness: 350, damping: 25 }}
             >
               {/* Horizontal Track */}
               <div className="absolute top-[20px] left-[85px] right-[85px] h-1 bg-white/10 -translate-y-1/2 rounded z-0 pointer-events-none">
-                <div 
-                  className="absolute top-0 left-0 h-full bg-gradient-to-r from-m3-primary to-m3-tertiary rounded shadow-[0_0_12px_rgba(208,188,255,0.7)] transition-all duration-500 ease-out" 
+                <div
+                  className="absolute top-0 left-0 h-full bg-gradient-to-r from-m3-primary to-m3-tertiary rounded transition-all duration-500 ease-out"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -196,59 +214,68 @@ function RoadmapComponent() {
               {/* Points Container */}
               {ROADMAP_MODULES.map((module) => {
                 const isHovered = hoveredModuleId === module.id;
-                
+
                 return (
                   <div
                     key={module.id}
                     id={`roadmap-point-${module.id}`}
                     className="w-44 flex-shrink-0 flex flex-col items-center relative z-10"
-                    onMouseEnter={() => handleModuleMouseEnter(module.id)}
-                    onMouseLeave={handleModuleMouseLeave}
-                    onClick={() => {
-                      if (hasMoved) return;
-                      if (window.innerWidth < 640) setClickedModule(module);
-                    }}
                   >
-                    {/* Point Ball */}
+                    {/* Stable hit area for hover - doesn't animate */}
+                    <div
+                      className="absolute inset-x-0 top-0 h-[120px] cursor-pointer"
+                      onMouseEnter={() => handleModuleMouseEnter(module.id)}
+                      onMouseLeave={handleModuleMouseLeave}
+                      onClick={() => {
+                        if (hasMoved) return;
+                        if (window.innerWidth < 640) setClickedModule(module);
+                      }}
+                    />
+
+                    {/* Point Ball - animates but doesn't handle hover */}
                     <motion.div
                       id={`roadmap-ball-${module.id}`}
-                      animate={isHovered ? { scale: 1.35 } : { scale: 1 }}
+                      animate={isHovered ? { scale: 1.3 } : { scale: 1 }}
                       transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-                      className={`w-10 h-10 rounded-full flex items-center justify-center cursor-pointer relative z-20 shadow-xl transition-colors duration-300 mt-10 ${
+                      className={`w-14 h-14 rounded-full flex items-center justify-center relative z-20 shadow-xl transition-colors duration-300 mt-10 pointer-events-none ${
                         module.status === 'completed'
                           ? 'bg-m3-primary text-m3-onPrimary shadow-[0_0_15px_rgba(208,188,255,0.5)]'
                           : module.status === 'in-progress'
                           ? 'bg-m3-tertiary text-m3-onTertiary shadow-[0_0_10px_rgba(239,184,200,0.35)]'
-                          : 'bg-[#1d1b20] text-slate-500 border-2 border-white/10 hover:border-white/20'
+                          : 'bg-[#1d1b20] text-slate-500 border-2 border-white/10'
                       }`}
                     >
                       {module.status === 'completed' ? (
-                        <CheckCircle2 className="w-5 h-5" />
+                        <CheckCircle2 className="w-7 h-7" />
                       ) : module.status === 'in-progress' ? (
-                        <span className="relative flex h-2 w-2">
+                        <span className="relative flex h-3 w-3">
                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-m3-tertiary opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-m3-tertiary"></span>
+                          <span className="relative inline-flex rounded-full h-3 w-3 bg-m3-tertiary"></span>
                         </span>
                       ) : (
-                        <Circle className="w-4 h-4" />
+                        <Circle className="w-6 h-6" />
                       )}
                     </motion.div>
 
-                    {/* Caption underneath points */}
-                    <div className={`mt-7 text-center select-none cursor-pointer ${isHovered ? 'scale-105' : ''} transition-transform`}>
+                    {/* Caption underneath points - animates but doesn't handle hover */}
+                    <div className={`mt-7 text-center select-none pointer-events-none ${isHovered ? 'scale-105' : ''} transition-transform`}>
                       <p className={`text-xs font-semibold font-display tracking-tight ${
                         module.status === 'completed' ? 'text-white' :
                         module.status === 'in-progress' ? 'text-m3-tertiary' : 'text-[#cac4d0]/70'
                       }`}>
                         {module.title}
                       </p>
-                      <span className={`text-[8.5px] font-mono px-2 py-0.5 rounded mt-2.5 inline-block ${
-                        module.status === 'completed' ? 'bg-m3-primaryContainer/30 text-m3-onPrimaryContainer' :
-                        module.status === 'in-progress' ? 'bg-[#381e72]/40 text-[#cac4d0]' : 'bg-white/5 text-neutral-400'
-                      }`}>
-                        {module.status === 'completed' ? 'Готово' :
-                         module.status === 'in-progress' ? 'В разработке' : 'В планах'}
-                      </span>
+                      {/* Description appears on hover */}
+                      <div className="mt-2 text-center text-xs text-[#cac4d0]/70 leading-relaxed w-47 overflow-hidden" style={{ height: descMaxHeight || 80 }}>
+                        <motion.p
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 8 }}
+                          transition={{ duration: 0.2, ease: 'easeOut' }}
+                          className="whitespace-normal"
+                        >
+                          {module.description}
+                        </motion.p>
+                      </div>
                     </div>
                   </div>
                 );
@@ -265,59 +292,11 @@ function RoadmapComponent() {
           </p>
         </div>
 
-        {/* Desktop Hover Popup (Portal to Body) */}
-        {typeof document !== 'undefined' && createPortal(
-          <AnimatePresence>
-            {activeHoveredModule && popupCoords && (
-              <div
-                key={activeHoveredModule.id}
-                style={{
-                  position: 'fixed',
-                  top: `${popupCoords.top}px`,
-                  left: `${popupCoords.left}px`,
-                  transform: 'translate(-50%, -100%)',
-                  zIndex: 9999,
-                }}
-                className="hidden md:block pointer-events-none"
-              >
-                <motion.div
-                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 8, scale: 0.95 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                  className="w-60 p-4 rounded-2xl m3-glass border border-m3-primary/20 shadow-2xl text-left relative"
-                  id={`timeline-popup-${activeHoveredModule.id}`}
-                >
-                  {/* Bottom triangle pointer */}
-                  <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#1d1b20] border-r border-b border-m3-primary/15 rotate-45" />
-
-                  <h4 className="font-display font-bold text-sm text-white mb-1.5">
-                    {activeHoveredModule.title}
-                  </h4>
-
-                  <p className="text-xs text-[#cac4d0] leading-relaxed mb-3">
-                    {activeHoveredModule.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1">
-                    {activeHoveredModule.tags.map(tag => (
-                      <span key={tag} className="text-[9px] font-mono bg-white/5 px-2 py-0.5 rounded text-white font-medium border border-white/5">
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              </div>
-            )}
-          </AnimatePresence>,
-          document.body
-        )}
-
         {/* Popup Mobile Dialog */}
         {typeof document !== 'undefined' && createPortal(
           <AnimatePresence>
             {clickedModule && (
-              <div 
+              <div
                 onClick={() => setClickedModule(null)}
                 className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm sm:hidden"
               >

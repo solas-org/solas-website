@@ -63,25 +63,25 @@ function EdlSandboxComponent() {
 
   // Check active presets for visual highlighting
   const isPresetEmptyActive = useMemo(() => selectedComponents.length === 0, [selectedComponents]);
-  
+
   const isPresetConfigActive = useMemo(() => {
     return selectedComponents.length > 0 && selectedComponents.every(c => c.type === 'data');
   }, [selectedComponents]);
-  
+
   const isPresetSystemActive = useMemo(() => {
     return selectedComponents.length > 0 && selectedComponents.every(c => c.type === 'logic');
   }, [selectedComponents]);
-  
+
   const isPresetCompositionActive = useMemo(() => {
-    return selectedComponents.length > 0 && 
-           selectedComponents.some(c => c.type === 'data') && 
+    return selectedComponents.length > 0 &&
+           selectedComponents.some(c => c.type === 'data') &&
            selectedComponents.some(c => c.type === 'logic');
   }, [selectedComponents]);
 
   return (
     <section className="py-16 md:py-24 relative bg-transparent">
       <div className="max-w-6xl mx-auto px-4">
-        
+
         {/* Header Title with MD3 Feel */}
         <div className="text-center mb-12">
           <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-4 tracking-tight">
@@ -94,47 +94,46 @@ function EdlSandboxComponent() {
 
         {/* Preset selections */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">
-          <span className="text-xs text-[#cac4d0] self-center mr-2 font-medium">Готовые пресеты:</span>
-          <button 
+          <button
             id="preset-empty"
             onClick={() => loadPreset('Empty')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all border-2 outline-none focus:outline-none focus:ring-0 ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${
               isPresetEmptyActive
-                ? 'bg-white/20 text-white border-white/40 shadow-[0_0_12px_rgba(255,255,255,0.15)] font-bold'
-                : 'bg-white/5 text-[#ede8f5] hover:bg-white/10 border-white/5'
+                ? 'bg-white/20 text-white font-bold'
+                : 'bg-white/5 text-[#ede8f5] hover:bg-white/10'
             }`}
           >
             Очистить Сущность
           </button>
-          <button 
+          <button
             id="preset-config"
             onClick={() => loadPreset('Config')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all border-2 outline-none focus:outline-none focus:ring-0 ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${
               isPresetConfigActive
-                ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary shadow-[0_0_12px_rgba(239,184,200,0.3)] font-bold'
-                : 'bg-m3-tertiaryContainer/40 text-m3-onTertiaryContainer hover:bg-m3-tertiaryContainer/60 border-m3-tertiary/10'
+                ? 'bg-m3-tertiary text-m3-onTertiary font-bold'
+                : 'bg-m3-tertiaryContainer/40 text-m3-onTertiaryContainer hover:bg-m3-tertiaryContainer/60'
             }`}
           >
             Config (Только Data)
           </button>
-          <button 
+          <button
             id="preset-system"
             onClick={() => loadPreset('System')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all border-2 outline-none focus:outline-none focus:ring-0 ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${
               isPresetSystemActive
-                ? 'bg-m3-primary text-m3-onPrimary border-m3-primary shadow-[0_0_12px_rgba(208,188,255,0.3)] font-bold'
-                : 'bg-m3-primaryContainer/40 text-m3-onPrimaryContainer hover:bg-m3-primaryContainer/60 border-m3-primary/10'
+                ? 'bg-m3-primary text-m3-onPrimary font-bold'
+                : 'bg-m3-primaryContainer/40 text-m3-onPrimaryContainer hover:bg-m3-primaryContainer/60'
             }`}
           >
             System (Только Logic)
           </button>
-          <button 
+          <button
             id="preset-composition"
             onClick={() => loadPreset('Composition')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all border-2 outline-none focus:outline-none focus:ring-0 ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${
               isPresetCompositionActive
-                ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-[0_0_12px_rgba(45,212,191,0.3)] font-bold'
-                : 'bg-cyan-950/40 text-cyan-200 hover:bg-cyan-900/60 border-cyan-500/20'
+                ? 'bg-teal-500 text-slate-950 font-bold'
+                : 'bg-cyan-950/40 text-cyan-200 hover:bg-cyan-900/60'
             }`}
           >
             Composition (Data + Logic)
@@ -143,10 +142,10 @@ function EdlSandboxComponent() {
 
         {/* Sandbox Content Block - Expressive Material 3 Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          
+
           {/* TOP LEFT HERO: Visualizer Entity Orb Stage - col-span-7 */}
           <GameCard id="edl-visualizer-card" accent="secondary" className="lg:col-span-7 min-h-[460px] flex flex-col justify-between items-center text-center relative overflow-hidden p-8">
-            
+
             {/* Component type mode badge */}
             <div className="w-full flex items-center justify-between z-10 font-mono text-xs">
               <span className="text-[10px] tracking-wider bg-white/5 px-3 py-1.5 rounded-full border border-white/10 text-slate-300 uppercase font-semibold">
@@ -162,16 +161,16 @@ function EdlSandboxComponent() {
 
             {/* Glowing Orb Canvas with rich morphing physics - Centered */}
             <div className="relative w-52 h-52 flex items-center justify-center z-10 my-6 mx-auto" id="orb-visualizer-container">
-              
+
               {/* Outer orbits revolving */}
               {entityType === 'Composition' && (
                 <>
                   <div className="absolute inset-0 border-2 border-emerald-500/20 rounded-full animate-[spin_6s_linear_infinite]" />
                   <div className="absolute inset-2 border-2 border-dashed border-cyan-400/30 rounded-full animate-[spin_4s_linear_infinite_reverse]" />
-                  
+
                   {/* Satellites rotating */}
-                  <div className="absolute w-3.5 h-3.5 bg-cyan-400 rounded-full top-0 left-1/2 -ml-1.5 shadow-[0_0_12px_cyan] animate-pulse" />
-                  <div className="absolute w-2.5 h-2.5 bg-emerald-400 rounded-full bottom-0 left-1/2 -ml-1 shadow-[0_0_12px_emerald] animate-pulse" />
+                  <div className="absolute w-3.5 h-3.5 bg-cyan-400 rounded-full top-0 left-1/2 -ml-1.5 animate-pulse" />
+                  <div className="absolute w-2.5 h-2.5 bg-emerald-400 rounded-full bottom-0 left-1/2 -ml-1 animate-pulse" />
                 </>
               )}
               {entityType === 'Config' && (
@@ -185,12 +184,12 @@ function EdlSandboxComponent() {
               <motion.div
                 animate={
                   entityType === 'Empty'
-                    ? { borderRadius: '50%', scale: 0.85, backgroundColor: 'rgba(255,255,255,0.05)', boxShadow: 'inset 0 0 15px rgba(255,255,255,0.05)' }
+                    ? { borderRadius: '50%', scale: 0.85, backgroundColor: 'rgba(255,255,255,0.05)' }
                     : entityType === 'Config'
-                    ? { borderRadius: '40% 60% 50% 50% / 50% 50% 40% 60%', scale: 1.08, backgroundColor: 'rgba(239, 184, 200, 0.18)', boxShadow: '0 0 40px rgba(239, 184, 200, 0.45), inset 0 0 20px rgba(239, 184, 200, 0.2)' }
+                    ? { borderRadius: '40% 60% 50% 50% / 50% 50% 40% 60%', scale: 1.08, backgroundColor: 'rgba(239, 184, 200, 0.18)' }
                     : entityType === 'System'
-                    ? { borderRadius: '60% 40% 60% 40% / 40% 60% 40% 60%', scale: 1.08, backgroundColor: 'rgba(208, 188, 255, 0.18)', boxShadow: '0 0 40px rgba(208, 188, 255, 0.45), inset 0 0 20px rgba(208, 188, 255, 0.2)' }
-                    : { borderRadius: '35% 65% 55% 45% / 45% 35% 65% 55%', scale: 1.15, backgroundColor: 'rgba(45, 212, 191, 0.18)', boxShadow: '0 0 50px rgba(45, 212, 191, 0.55), inset 0 0 25px rgba(45, 212, 191, 0.25)' }
+                    ? { borderRadius: '60% 40% 60% 40% / 40% 60% 40% 60%', scale: 1.08, backgroundColor: 'rgba(208, 188, 255, 0.18)' }
+                    : { borderRadius: '35% 65% 55% 45% / 45% 35% 65% 55%', scale: 1.15, backgroundColor: 'rgba(45, 212, 191, 0.18)' }
                 }
                 transition={{
                   type: 'spring',
@@ -199,7 +198,7 @@ function EdlSandboxComponent() {
                   mass: 0.9
                 }}
                 className={`w-40 h-40 border-2 backdrop-filter flex flex-col items-center justify-center transition-colors duration-500 ${
-                  entityType === 'Empty' 
+                  entityType === 'Empty'
                     ? 'border-white/15'
                     : entityType === 'Config'
                     ? 'border-m3-tertiary/60'
@@ -260,13 +259,10 @@ function EdlSandboxComponent() {
                 <span className="text-xs font-mono font-bold text-m3-tertiary uppercase tracking-wider">
                   СОСТАВ СУЩНОСТИ
                 </span>
-                <span className="text-[10px] font-mono px-2.5 py-1 rounded-lg bg-black/40 border-2 border-white/10 text-white font-bold">
-                  {'Кол-во компонентов: '}{selectedComponents.length}
-                </span>
               </div>
 
               {/* Added Components list */}
-              <div className="h-[310px] overflow-y-auto pl-1 px-1.5 py-1.5 scrollbox border-2 border-white/5 bg-black/20 rounded-2xl">
+              <div className="h-[360px] overflow-y-auto pl-1 px-1.5 py-1.5 scrollbox bg-black/20 rounded-2xl">
                 <AnimatePresence initial={false} mode="popLayout">
                   {selectedComponents.length === 0 ? (
                     <motion.div
@@ -291,7 +287,7 @@ function EdlSandboxComponent() {
                         className="mb-2"
                       >
                         <div
-                          className={`p-3 rounded-xl border-2 flex items-center justify-between text-xs font-mono font-medium ${
+                          className={`p-3 mx-1 border-2 border-dashed rounded-xl flex items-center justify-between text-xs font-mono font-medium ${
                             comp.type === 'data'
                               ? 'bg-m3-tertiaryContainer/25 border-m3-tertiary/35 text-m3-onTertiaryContainer'
                               : 'bg-m3-primaryContainer/25 border-m3-primary/35 text-m3-onPrimaryContainer'
@@ -299,16 +295,14 @@ function EdlSandboxComponent() {
                         >
                           <div className="flex flex-col gap-0.5 truncate pr-2">
                             <div className="flex items-center gap-2 truncate">
-                              <span className={`w-2 h-2 rounded-full ${comp.type === 'data' ? 'bg-m3-tertiary' : 'bg-m3-primary'}`} />
                               <span className="truncate font-bold text-white">{comp.name}</span>
                             </div>
-                            <span className="text-[10px] text-[#cac4d0]/70 pl-4 truncate">{comp.description}</span>
+                            <span className="text-[10px] text-[#cac4d0]/70 truncate">{comp.description}</span>
                           </div>
                           <button
                             id={`remove-comp-${comp.id}`}
                             onClick={() => removeComponent(comp.id)}
                             className="text-[#cac4d0] hover:text-red-400 p-1.5 rounded-lg hover:bg-white/10 transition-all outline-none shrink-0 cursor-pointer"
-                            title="Удалить"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -344,7 +338,7 @@ function EdlSandboxComponent() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              
+
               {/* Data Column */}
               <div className="space-y-3">
                 <span className="text-xs font-mono tracking-wider uppercase text-m3-tertiary font-bold block mb-2">
@@ -354,23 +348,28 @@ function EdlSandboxComponent() {
                   {EDL_COMPONENTS_POOL.filter(c => c.type === 'data').map(comp => {
                     const isAdded = selectedComponents.some(sc => sc.id === comp.id);
                     return (
-                      <button
-                        key={comp.id}
-                        id={`add-comp-${comp.id}`}
-                        onClick={() => addComponent(comp)}
-                        disabled={isAdded}
-                        className={`text-left p-3 rounded-2xl border-2 text-xs flex flex-col justify-between transition-all ${
-                          isAdded
-                            ? 'bg-white/5 border-white/5 text-[#cac4d0]/40 cursor-not-allowed opacity-50'
-                            : 'bg-m3-tertiaryContainer/10 hover:bg-m3-tertiaryContainer/20 border-m3-tertiary/25 hover:border-m3-tertiary/60 text-m3-onTertiaryContainer hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-md'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between w-full mb-1">
-                          <span className="font-mono font-bold text-white text-xs">{comp.name}</span>
-                          <Plus className={`w-4 h-4 shrink-0 ${isAdded ? 'opacity-20' : 'text-m3-tertiary'}`} />
-                        </div>
-                        <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
-                      </button>
+                      <div key={comp.id} id={`add-comp-${comp.id}`} className="cursor-pointer" style={{ display: 'inline-block' }}>
+                        <button
+                          onClick={() => addComponent(comp)}
+                          disabled={isAdded}
+                          className={`text-left p-3 rounded-2xl text-xs flex flex-col justify-between transition-all w-full ${!isAdded ? 'group' : ''} ${
+                            isAdded
+                              ? 'text-[#cac4d0]/40 cursor-not-allowed opacity-50 pointer-events-none'
+                              : 'bg-m3-tertiaryContainer/10 hover:bg-m3-tertiaryContainer/20 border-m3-tertiary/25 hover:border-m3-tertiary/60 text-m3-onTertiaryContainer cursor-pointer'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between w-full mb-1">
+                            <span className="font-mono font-bold text-white text-xs">{comp.name}</span>
+                            <Plus className={`w-4 h-4 shrink-0 transition-opacity text-m3-tertiary ${!isAdded ? 'group-hover:opacity-100 opacity-0' : 'opacity-0'}`} />
+                          </div>
+                          <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
+                        </button>
+                        {!isAdded && (
+                          <div className="absolute inset-0 -m-3 pointer-events-none">
+                            <div className="w-full h-full rounded-2xl hover:scale-[1.04] active:scale-[0.98] transition-transform duration-150 ease-out pointer-events-none" />
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>
@@ -385,23 +384,28 @@ function EdlSandboxComponent() {
                   {EDL_COMPONENTS_POOL.filter(c => c.type === 'logic').map(comp => {
                     const isAdded = selectedComponents.some(sc => sc.id === comp.id);
                     return (
-                      <button
-                        key={comp.id}
-                        id={`add-comp-${comp.id}`}
-                        onClick={() => addComponent(comp)}
-                        disabled={isAdded}
-                        className={`text-left p-3 rounded-2xl border-2 text-xs flex flex-col justify-between transition-all ${
-                          isAdded
-                            ? 'bg-white/5 border-white/5 text-[#cac4d0]/40 cursor-not-allowed opacity-50'
-                            : 'bg-m3-primaryContainer/10 hover:bg-m3-primaryContainer/20 border-m3-primary/25 hover:border-m3-primary/60 text-m3-onPrimaryContainer hover:scale-[1.02] active:scale-[0.98] cursor-pointer shadow-md'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between w-full mb-1">
-                          <span className="font-mono font-bold text-white text-xs">{comp.name}</span>
-                          <Plus className={`w-4 h-4 shrink-0 ${isAdded ? 'opacity-20' : 'text-m3-primary'}`} />
-                        </div>
-                        <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
-                      </button>
+                      <div key={comp.id} id={`add-comp-${comp.id}`} className="cursor-pointer relative" style={{ display: 'inline-block' }}>
+                        <button
+                          onClick={() => addComponent(comp)}
+                          disabled={isAdded}
+                          className={`text-left p-3 rounded-2xl text-xs flex flex-col justify-between transition-all w-full ${!isAdded ? 'group' : ''} ${
+                            isAdded
+                              ? 'text-[#cac4d0]/40 cursor-not-allowed opacity-50 pointer-events-none'
+                              : 'bg-m3-primaryContainer/10 hover:bg-m3-primaryContainer/20 border-m3-primary/25 hover:border-m3-primary/60 text-m3-onPrimaryContainer cursor-pointer'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between w-full mb-1">
+                            <span className="font-mono font-bold text-white text-xs">{comp.name}</span>
+                            <Plus className={`w-4 h-4 shrink-0 transition-opacity text-m3-primary ${!isAdded ? 'group-hover:opacity-100 opacity-0' : 'opacity-0'}`} />
+                          </div>
+                          <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
+                        </button>
+                        {!isAdded && (
+                          <div className="absolute inset-0 -m-3 pointer-events-none">
+                            <div className="w-full h-full rounded-2xl hover:scale-[1.04] active:scale-[0.98] transition-transform duration-150 ease-out pointer-events-none" />
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>

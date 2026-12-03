@@ -8,7 +8,6 @@ import SourceGenVisualizer from './components/SourceGenVisualizer';
 import Roadmap from './components/Roadmap';
 import Support from './components/Support';
 import WavyStripes from './components/WavyStripes';
-import MaterialBackground from './components/MaterialBackground';
 
 const DocViewer = React.lazy(() => import('./components/DocViewer'));
 import { initializeTheme, applyThemeProperties } from './lib/theme';
@@ -106,9 +105,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[var(--color-m3-background,#0b090f)] text-[var(--color-m3-onBackground,#ede8f5)] selection:bg-m3-primary selection:text-m3-onPrimary relative font-sans overflow-x-clip">
       
-      {/* Expressive Material Design floating shapes + high-performance 2D Canvas background */}
-      <MaterialBackground activeTab={activeTab} />
-
+      
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Navigation Header */}
         <Header 
@@ -146,7 +143,7 @@ export default function App() {
 
               {/* 2. DYNAMIC EDL RE-EVALUATION SANDBOX */}
               <motion.div
-                className="content-visibility-auto"
+                className="content-visibility-auto -mt-16"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: '-40px' }}
@@ -155,11 +152,9 @@ export default function App() {
                 <EdlSandbox />
               </motion.div>
 
-              <WavyStripes opacity={0.4} color="rgba(239, 184, 200, 0.28)" speed={12} className="-my-10 z-0" />
-
               {/* 3. GRAPHS: INTUITIVE SPACE ISOLATION & DEPENDENCY INJECTS */}
               <motion.div
-                className="content-visibility-auto"
+                className="content-visibility-auto -mt-16"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: '-40px' }}
@@ -168,11 +163,9 @@ export default function App() {
                 <SpaceHierarchy />
               </motion.div>
 
-              <WavyStripes opacity={0.42} color="rgba(45, 212, 191, 0.26)" speed={11} className="-my-10 z-0" />
-
               {/* 3.5. IMMERSIVE C# SOURCE GENERATION PIPELINE */}
               <motion.div
-                className="content-visibility-auto"
+                className="content-visibility-auto -mt-16"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: '-40px' }}
@@ -181,11 +174,9 @@ export default function App() {
                 <SourceGenVisualizer />
               </motion.div>
 
-              <WavyStripes opacity={0.38} color="rgba(208, 188, 255, 0.24)" speed={13} className="-my-10 z-0" />
-
               {/* 4. SPRING ROADMAP MODULES PIPELINE */}
               <motion.div
-                className="content-visibility-auto"
+                className="content-visibility-auto -mt-16"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: '-40px' }}

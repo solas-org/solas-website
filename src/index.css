@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Unbounded:wght@400;500;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Nunito";
-  --font-display: "Unbounded", "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
+  --font-sans: "Onest";
+  --font-display: "Unbounded", "Onest", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
   --color-m3-primary: #D0BCFF;
   --color-m3-onPrimary: #381E72;
   --color-m3-primaryContainer: #4F378B;
@@ -35,38 +35,32 @@
     overflow-x: hidden;
   }
 
-  /* Custom glass scrollbar without composite-conflict borders */
-  * {
-    scrollbar-color: color-mix(in srgb, var(--color-m3-primary, #d0bcff) 35%, transparent) transparent !important;
-    scrollbar-width: auto !important;
-  }
+  /* Custom glass scrollbar - standard width, completely static */
   ::-webkit-scrollbar {
-    width: 14px !important;
-    height: 14px !important;
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
+    width: 12px;
+    height: 12px;
+    background: transparent;
   }
-  ::-webkit-scrollbar-track, ::-webkit-scrollbar-track-piece, ::-webkit-scrollbar-corner {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-  }
-  ::-webkit-scrollbar-track:hover, ::-webkit-scrollbar-track-piece:hover, ::-webkit-scrollbar-corner:hover {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-track-piece,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--color-m3-primary, #d0bcff) 40%, transparent) !important;
-    border-radius: 99px !important;
-    border: 3px solid transparent !important;
-    background-clip: padding-box !important;
+    background: color-mix(in srgb, var(--color-m3-primary, #d0bcff) 40%, transparent);
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: color-mix(in srgb, var(--color-m3-primary, #d0bcff) 70%, transparent) !important;
-    border: 4.5px solid transparent !important;
-    background-clip: padding-box !important;
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background: color-mix(in srgb, var(--color-m3-primary, #d0bcff) 40%, transparent);
+  }
+
+  /* Firefox scrollbar - prevent hover enlargement */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-m3-primary, #d0bcff) 40%, transparent) transparent;
   }
 }
 
@@ -88,21 +82,18 @@
   background: color-mix(in srgb, var(--color-m3-surface, #0f0c14) var(--m3-glass-opacity, 92%), transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--color-m3-primary, #d0bcff) 8%, rgba(255, 255, 255, 0.05));
 }
 
 .m3-glass-secondary {
   background: color-mix(in srgb, var(--color-m3-surface, #0f0c14) 97%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid color-mix(in srgb, var(--color-m3-secondary, #ccc2dc) 8%, rgba(255, 255, 255, 0.04));
 }
 
 .m3-glass-accent {
   background: color-mix(in srgb, var(--color-m3-primaryContainer, #4f378b) 18%, var(--color-m3-surface, #0f0c14));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1.5px solid color-mix(in srgb, var(--color-m3-primary, #d0bcff) 25%, transparent);
 }
 
 @keyframes gradient-move-1 {

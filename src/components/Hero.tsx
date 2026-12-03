@@ -112,7 +112,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
       `}</style>
 
       {/* Background radial ambient glow */}
-      <div 
+      <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] md:w-[750px] h-[380px] md:h-[750px] rounded-full -z-10 pointer-events-none"
         style={{
           background: 'radial-gradient(circle, color-mix(in srgb, var(--color-m3-primary, #d0bcff) 9%, transparent) 0%, color-mix(in srgb, var(--color-m3-primary, #d0bcff) 2%, transparent) 45%, transparent 70%)',
@@ -186,7 +186,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
 
       {/* Solve core problems Section Cards - Material 3 Expressive Bento Layout */}
       <div className="mt-30 w-full max-w-6xl text-left grid grid-cols-1 md:grid-cols-20 gap-6">
-        
+
         {/* Card 1: Featured DX Card */}
         <GameCard
           id="hero-core-card-1"
@@ -196,7 +196,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
           <div className="flex flex-col justify-between h-full">
             <div>
               <div className="flex items-center justify-between gap-4 mb-6">
-                <div className="w-14 h-14 bg-m3-primaryContainer/60 rounded-2xl flex items-center justify-center text-m3-primary shadow-xl shadow-m3-primary/10">
+                <div className="w-14 h-14 bg-m3-primaryContainer/60 rounded-2xl flex items-center justify-center text-m3-primary">
                   <CodeXml className="w-7 h-7" />
                 </div>
               </div>
@@ -221,7 +221,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
         >
           <div className="flex flex-col h-full justify-between">
             <div>
-              <div className="w-14 h-14 bg-m3-tertiaryContainer/60 rounded-2xl flex items-center justify-center text-m3-tertiary mb-5 shadow-xl shadow-m3-tertiary/10">
+              <div className="w-14 h-14 bg-m3-tertiaryContainer/60 rounded-2xl flex items-center justify-center text-m3-tertiary mb-5">
                 <GitMerge className="w-7 h-7" />
               </div>
               <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
@@ -241,7 +241,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
           className="md:col-span-20 flex flex-col md:flex-row items-center justify-between gap-6 p-8"
         >
           <div className="flex items-start gap-5">
-            <div className="w-14 h-14 bg-m3-secondaryContainer/50 rounded-2xl flex items-center justify-center text-m3-secondary shrink-0 shadow-xl shadow-m3-secondary/10">
+            <div className="w-14 h-14 bg-m3-secondaryContainer/50 rounded-2xl flex items-center justify-center text-m3-secondary shrink-0">
               <Gamepad2 className="w-7 h-7" />
             </div>
             <div>

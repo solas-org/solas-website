@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { BookOpen, Sparkles, Github } from 'lucide-react';
+import { BookOpen, Github } from 'lucide-react';
 import { motion } from 'motion/react';
 import GameButton from './GameButton';
 
@@ -17,7 +17,7 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
       transition={{ duration: 0.7, type: 'spring', stiffness: 200, damping: 24 }}
       className="sticky top-2 sm:top-4 z-50 w-full max-w-7xl mx-auto px-2 sm:px-4"
     >
-      <div className="w-full px-3 py-2 sm:px-6 sm:py-3 md:px-8 m3-glass rounded-2xl shadow-2xl flex items-center justify-between gap-2">
+      <div className="w-full px-3 py-2 sm:px-6 sm:py-3 md:px-8 m3-glass rounded-2xl flex items-center justify-between gap-2">
         
         {/* Logo */}
         <div 
@@ -44,7 +44,7 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
         </div>
 
         {/* Dynamic Material Navigation */}
-        <nav className="flex items-center gap-0.5 sm:gap-1.5 p-0.5 sm:p-1 bg-[var(--color-m3-surface,#1c1a22)]/80 backdrop-blur-md rounded-full border border-white/5">
+        <nav className="flex items-center gap-0.5 sm:gap-1.5 p-0.5 sm:p-1 bg-[var(--color-m3-surface,#1c1a22)]/80 backdrop-blur-md rounded-full">
           <button
             id="nav-tab-landing"
             onClick={() => setActiveTab('landing')}

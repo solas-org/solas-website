@@ -66,14 +66,12 @@ function CodeBlockComponent(props: CodeBlockProps) {
   };
 
   return (
-    <div className="my-5 relative rounded-2xl overflow-hidden border border-white/10 bg-[#0e0c14] shadow-2xl transition-all duration-300 group/code">
+    <div className="my-5 relative rounded-2xl overflow-hidden bg-[#0e0c14] transition-all duration-300 group/code">
       {/* Icon-only Copy Button at Top-Right (visible on hover) */}
       <button
         onClick={handleCopy}
         type="button"
-        aria-label="Скопировать код"
-        title={copied ? "Скопировано!" : "Копировать код"}
-        className="absolute top-2.5 right-2.5 z-10 p-2 rounded-xl bg-[#1a1722]/80 hover:bg-[#282236] text-[#cac4d0] hover:text-white border border-white/10 opacity-0 group-hover/code:opacity-100 transition-all duration-200 cursor-pointer shadow-lg backdrop-blur-md active:scale-95 focus:outline-none"
+        className="absolute top-2.5 right-2.5 z-10 p-2 rounded-xl bg-[#1a1722]/80 hover:bg-[#282236] text-[#cac4d0] hover:text-white border border-white/10 opacity-0 group-hover/code:opacity-100 transition-all duration-200 cursor-pointer backdrop-blur-md active:scale-95 focus:outline-none"
       >
         {copied ? (
           <Check className="w-3.5 h-3.5 text-emerald-400" />

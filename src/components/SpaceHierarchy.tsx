@@ -1,6 +1,6 @@
 import React, { useState, useMemo, memo } from 'react';
 import { motion } from 'motion/react';
-import { Network, Lock, Unlock, ArrowRight, HelpCircle, AlertCircle, Play, CheckCircle2, Layers } from 'lucide-react';
+import { Network, Lock, Unlock, ArrowRight, AlertCircle, Play, Layers, CheckCircle2 } from 'lucide-react';
 import { SPACE_NODES, DEPENDENCY_NODES } from '../data';
 import GameCard from './GameCard';
 import GameButton from './GameButton';
@@ -19,10 +19,10 @@ function SpaceHierarchyComponent() {
     if (!selectedNode) return {};
 
     const accessibleIds: Record<string, boolean> = {};
-    
+
     // Always can access Global Space
     accessibleIds['global-space'] = true;
-    
+
     // Can access itself
     accessibleIds[selectedSpaceId] = true;
 
@@ -63,7 +63,7 @@ function SpaceHierarchyComponent() {
   return (
     <section className="py-16 md:py-24 relative">
       <div className="max-w-6xl mx-auto px-4">
-        
+
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-4 tracking-tight">
@@ -88,7 +88,7 @@ function SpaceHierarchyComponent() {
                 <motion.div
                   layoutId="activeSpaceTab"
                   transition={{ type: 'spring', stiffness: 350, damping: 24 }}
-                  className="absolute inset-0 bg-m3-tertiary rounded-xl shadow-[0_4px_12px_rgba(239,184,200,0.25)]"
+                  className="absolute inset-0 bg-m3-tertiary rounded-xl"
                 />
               )}
               <span className="relative z-10 flex items-center gap-2">
@@ -107,7 +107,7 @@ function SpaceHierarchyComponent() {
                 <motion.div
                   layoutId="activeSpaceTab"
                   transition={{ type: 'spring', stiffness: 350, damping: 24 }}
-                  className="absolute inset-0 bg-m3-primary rounded-xl shadow-[0_4px_12px_rgba(208,188,255,0.25)]"
+                  className="absolute inset-0 bg-m3-primary rounded-xl"
                 />
               )}
               <span className="relative z-10 flex items-center gap-2">
@@ -120,7 +120,7 @@ function SpaceHierarchyComponent() {
 
         {/* Tab Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
+
           {/* TAB 1: SPACES ISOLATION VISUALIZER */}
           {activeTab === 'spaces' ? (
             <>
@@ -138,7 +138,7 @@ function SpaceHierarchyComponent() {
 
                   {/* Rendering the hierarchical structure strictly resembling nesting */}
                   <div className="space-y-6">
-                    
+
                     {/* Global node */}
                     <div className="flex justify-center">
                       <button
@@ -146,7 +146,7 @@ function SpaceHierarchyComponent() {
                         onClick={() => setSelectedSpaceId('global-space')}
                         className={`px-6 py-3.5 rounded-2xl border-2 text-center transition-all cursor-pointer relative min-w-[200px] outline-none focus:outline-none focus:ring-0 select-none ${
                           selectedSpaceId === 'global-space'
-                            ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary shadow-[0_0_24px_rgba(239,184,200,0.4)]'
+                            ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary'
                             : accessibilityMap['global-space']
                             ? 'bg-m3-tertiaryContainer/20 border-m3-tertiary/30 text-m3-onTertiaryContainer'
                             : 'bg-neutral-900/60 border-neutral-800 text-neutral-500'
@@ -167,18 +167,18 @@ function SpaceHierarchyComponent() {
 
                     {/* Two Parallel Roots: Town vs Dungeon */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4 relative">
-                      
+
                       {/* ROOT 1: TOWN BRANCH */}
                       <div className="p-4 rounded-2xl bg-white/2 border border-white/5 flex flex-col items-center">
                         <span className="text-[10px] font-mono text-m3-primary uppercase tracking-widest mb-3">Town Ветка</span>
-                        
+
                         {/* Town Node */}
                         <button
                           id="space-node-town"
                           onClick={() => setSelectedSpaceId('root-town')}
                           className={`px-5 py-3 rounded-xl border-2 text-center transition-all cursor-pointer min-w-[170px] outline-none focus:outline-none focus:ring-0 select-none ${
                             selectedSpaceId === 'root-town'
-                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary shadow-[0_0_16px_rgba(239,184,200,0.35)] font-bold'
+                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary font-bold'
                               : accessibilityMap['root-town']
                               ? 'bg-m3-tertiaryContainer/20 border-m3-tertiary/30 text-m3-onTertiaryContainer font-medium'
                               : 'bg-neutral-950/60 border-neutral-900 text-neutral-500'
@@ -195,7 +195,7 @@ function SpaceHierarchyComponent() {
                           onClick={() => setSelectedSpaceId('child-tavern')}
                           className={`px-5 py-3 rounded-xl border-2 text-center transition-all cursor-pointer min-w-[170px] outline-none focus:outline-none focus:ring-0 select-none ${
                             selectedSpaceId === 'child-tavern'
-                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary shadow-[0_0_16px_rgba(239,184,200,0.35)] font-bold'
+                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary font-bold'
                               : accessibilityMap['child-tavern']
                               ? 'bg-m3-tertiaryContainer/20 border-m3-tertiary/30 text-m3-onTertiaryContainer font-medium'
                               : 'bg-neutral-950/60 border-neutral-900 text-neutral-500'
@@ -212,7 +212,7 @@ function SpaceHierarchyComponent() {
                           onClick={() => setSelectedSpaceId('subchild-cellar')}
                           className={`px-5 py-3 rounded-xl border-2 text-center transition-all cursor-pointer min-w-[170px] outline-none focus:outline-none focus:ring-0 select-none ${
                             selectedSpaceId === 'subchild-cellar'
-                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary shadow-[0_0_16px_rgba(239,184,200,0.35)] font-bold'
+                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary font-bold'
                               : accessibilityMap['subchild-cellar']
                               ? 'bg-m3-tertiaryContainer/20 border-m3-tertiary/30 text-m3-onTertiaryContainer font-medium'
                               : 'bg-neutral-950/60 border-neutral-900 text-neutral-500'
@@ -232,7 +232,7 @@ function SpaceHierarchyComponent() {
                           onClick={() => setSelectedSpaceId('root-dungeon')}
                           className={`px-5 py-3 rounded-xl border-2 text-center transition-all cursor-pointer min-w-[170px] outline-none focus:outline-none focus:ring-0 select-none ${
                             selectedSpaceId === 'root-dungeon'
-                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary shadow-[0_0_16px_rgba(239,184,200,0.35)] font-bold'
+                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary font-bold'
                               : accessibilityMap['root-dungeon']
                               ? 'bg-m3-tertiaryContainer/20 border-m3-tertiary/30 text-m3-onTertiaryContainer font-medium'
                               : 'bg-neutral-950/60 border-neutral-900 text-neutral-500'
@@ -249,7 +249,7 @@ function SpaceHierarchyComponent() {
                           onClick={() => setSelectedSpaceId('child-boss')}
                           className={`px-5 py-3 rounded-xl border-2 text-center transition-all cursor-pointer min-w-[170px] outline-none focus:outline-none focus:ring-0 select-none ${
                             selectedSpaceId === 'child-boss'
-                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary shadow-[0_0_16px_rgba(239,184,200,0.35)] font-bold'
+                              ? 'bg-m3-tertiary text-m3-onTertiary border-m3-tertiary font-bold'
                               : accessibilityMap['child-boss']
                               ? 'bg-m3-tertiaryContainer/20 border-m3-tertiary/30 text-m3-onTertiaryContainer font-medium'
                               : 'bg-neutral-950/60 border-neutral-900 text-neutral-500'
@@ -257,12 +257,6 @@ function SpaceHierarchyComponent() {
                         >
                           <div className="text-xs">Boss Arena (Child)</div>
                         </button>
-
-                        <div className="flex flex-col items-center py-7 mt-2">
-                          <span className="text-[10px] font-mono text-neutral-500 tracking-wide text-center">
-                            Конец ветки
-                          </span>
-                        </div>
                       </div>
 
                     </div>
@@ -290,14 +284,14 @@ function SpaceHierarchyComponent() {
               <GameCard id="space-inspector-card" accent="tertiary" className="lg:col-span-5 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-4">
-                    <HelpCircle className="w-5 h-5 text-m3-tertiary" />
+                    <span className="w-5 h-5 text-m3-tertiary font-bold">?</span>
                     <h3 className="font-display font-semibold text-lg text-white">
                       Правила Инкапсуляции
                     </h3>
                   </div>
 
                   {/* Dynamic diagnosis based on active space selection */}
-                  <div className="p-4 bg-white/3 rounded-2xl border-2 border-white/5 mb-5 space-y-3.5">
+                  <div className="p-4 bg-white/3 rounded-2xl mb-5 space-y-3.5">
                     <div>
                       <span className="text-[10px] font-mono text-[#918d96] block uppercase">Выбранная локация:</span>
                       <span className="text-sm font-semibold text-white">
@@ -310,7 +304,7 @@ function SpaceHierarchyComponent() {
                       <div className="flex flex-wrap gap-1 mt-1">
                         {SPACE_NODES.map(node => (
                           accessibilityMap[node.id] && (
-                            <span key={node.id} className="text-[11px] font-mono px-2 py-0.5 bg-[#4f378b]/20 text-m3-primary border-2 border-m3-primary/10 rounded-full flex items-center gap-1">
+                            <span key={node.id} className="text-[11px] font-mono px-2 py-0.5 bg-[#4f378b]/20 text-m3-primary rounded-full flex items-center gap-1">
                               <Unlock className="w-2.5 h-2.5 text-[#a855f7]" />
                               {node.id === 'global-space' ? 'Global' : node.name.split(' ')[0]}
                             </span>
@@ -324,7 +318,7 @@ function SpaceHierarchyComponent() {
                       <div className="flex flex-wrap gap-1 mt-1">
                         {SPACE_NODES.map(node => (
                           !accessibilityMap[node.id] && (
-                            <span key={node.id} className="text-[11px] font-mono px-2 py-0.5 bg-red-950/20 text-red-400 border-2 border-red-500/15 rounded-full flex items-center gap-1">
+                            <span key={node.id} className="text-[11px] font-mono px-2 py-0.5 bg-red-950/20 text-red-400 rounded-full flex items-center gap-1">
                               <Lock className="w-2.5 h-2.5" />
                               {node.name.split(' ')[0]}
                             </span>
@@ -368,7 +362,7 @@ function SpaceHierarchyComponent() {
               </GameCard>
             </>
           ) : (
-            
+
             /* TAB 2: DEPENDENCY INJECTIONS SIMULATION */
             <>
               {/* Dependency Flow panel - col-span-7 */}
@@ -385,12 +379,12 @@ function SpaceHierarchyComponent() {
                     {DEPENDENCY_NODES.map(node => (
                       <div
                         key={node.id}
-                        className={`p-3.5 rounded-2xl border-2 flex flex-col justify-between transition-all relative overflow-hidden ${
+                        className={`p-3.5 rounded-2xl flex flex-col justify-between transition-all relative overflow-hidden ${
                           node.status === 'missing'
-                            ? 'bg-red-950/20 border-red-500/30'
+                            ? 'bg-red-950/20'
                             : injectStatus === 'completed'
-                            ? 'bg-[#d0bcff]/15 border-m3-primary/30 shadow-[0_0_12px_rgba(208,188,255,0.1)]'
-                            : 'bg-white/3 border-white/5'
+                            ? 'bg-[#d0bcff]/15'
+                            : 'bg-white/3'
                         }`}
                       >
                         {/* Interactive dynamic background beam when simulating */}
@@ -473,7 +467,7 @@ function SpaceHierarchyComponent() {
               <GameCard id="dependency-inspector-card" accent="primary" className="lg:col-span-5 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-4">
-                    <HelpCircle className="w-5 h-5 text-m3-primary" />
+                    <span className="w-5 h-5 text-m3-primary font-bold">?</span>
                     <h3 className="font-display font-semibold text-lg text-white">
                       Как работает [AutoInject]
                     </h3>

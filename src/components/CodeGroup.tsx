@@ -179,7 +179,7 @@ function CodeGroupComponent(props: CodeGroupProps) {
   const activeChild = childArray[activeIndex] || childArray[0];
 
   return (
-    <div id={id} className={`my-4 rounded-2xl overflow-hidden border border-white/10 bg-[#0e0c14] shadow-2xl ${className}`}>
+    <div id={id} className={`my-4 rounded-2xl overflow-hidden bg-[#0e0c14] ${className}`}>
       {/* Top Bar: Segmented Buttons */}
       <div className="bg-[#141219] px-3 py-2 border-b border-white/5 flex items-center justify-between gap-4 select-none">
         <div className="flex items-center gap-1.5 p-1 bg-[#1a1722] rounded-xl border border-white/5">
@@ -198,7 +198,7 @@ function CodeGroupComponent(props: CodeGroupProps) {
                 {isActive && (
                   <motion.div
                     layoutId={`codeGroupActiveIndicator-${id || 'global'}`}
-                    className="absolute inset-0 bg-m3-primaryContainer border border-m3-primary/30 rounded-lg shadow-md"
+                    className="absolute inset-0 bg-m3-primaryContainer border border-m3-primary/30 rounded-lg"
                     transition={{ type: 'spring', stiffness: 450, damping: 28 }}
                   />
                 )}
