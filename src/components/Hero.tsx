@@ -167,7 +167,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
           id="hero-download-btn-xl"
           onClick={onDownloadClick}
           variant="primary"
-          className="w-full sm:w-auto px-8 py-4 text-sm sm:text-base"
+          className="w-full px-8 py-4 text-sm sm:text-base"
         >
           <Download className="w-5 h-5" />
           Установить SDK v{engineVersion}
@@ -177,7 +177,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
           id="hero-docs-btn-xl"
           onClick={onDocsClick}
           variant="outline"
-          className="w-full sm:w-auto px-8 py-4 text-sm sm:text-base"
+          className="w-full px-8 py-4 text-sm sm:text-base"
         >
           <BookOpen className="w-5 h-5 text-m3-primary" />
           Документация

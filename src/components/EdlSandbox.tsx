@@ -146,19 +146,6 @@ function EdlSandboxComponent() {
           {/* TOP LEFT HERO: Visualizer Entity Orb Stage - col-span-7 */}
           <GameCard id="edl-visualizer-card" accent="secondary" className="lg:col-span-7 min-h-[460px] flex flex-col justify-between items-center text-center relative overflow-hidden p-8">
 
-            {/* Component type mode badge */}
-            <div className="w-full flex items-center justify-between z-10 font-mono text-xs">
-              <span className="text-[10px] tracking-wider bg-white/5 px-3 py-1.5 rounded-full border border-white/10 text-slate-300 uppercase font-semibold">
-                РЕЖИМ АВТООПРЕДЕЛЕНИЯ (EDL)
-              </span>
-              <div>
-                <span className="text-slate-400">GUID:</span>
-                <span className="text-white font-bold tracking-tight bg-black/40 px-2.5 py-1 rounded-lg border-2 border-white/5">
-                  da647b0a-3d23-45ab-bc10-ef1831c19010
-                </span>
-              </div>
-            </div>
-
             {/* Glowing Orb Canvas with rich morphing physics - Centered */}
             <div className="relative w-52 h-52 flex items-center justify-center z-10 my-6 mx-auto" id="orb-visualizer-container">
 
@@ -255,7 +242,7 @@ function EdlSandboxComponent() {
           {/* TOP RIGHT: Current Entity Attached Components - col-span-5 */}
           <GameCard id="edl-composition-card" accent="tertiary" className="lg:col-span-5 min-h-[460px] flex flex-col justify-between p-6">
             <div>
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-center mb-4">
                 <span className="text-xs font-mono font-bold text-m3-tertiary uppercase tracking-wider">
                   СОСТАВ СУЩНОСТИ
                 </span>
@@ -315,7 +302,7 @@ function EdlSandboxComponent() {
             </div>
 
             {/* Technical Diagnostics Footer */}
-            <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-center font-mono text-[11px] text-[#cac4d0]">
+            <div className="mt-4 pt-4 flex items-center justify-center font-mono text-[11px] text-[#cac4d0]">
               <span className="text-[12px] text-m3-primary font-bold bg-m3-primaryContainer/30 border-2 border-m3-primary/20 px-3 py-1 rounded-lg">
                 BITMASK INDEX: {bitmask.slice(0, 4)} {bitmask.slice(4, 8)} {bitmask.slice(8, 12)}
               </span>

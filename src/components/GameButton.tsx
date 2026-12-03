@@ -48,13 +48,8 @@ function GameButtonComponent({
           scale: 0.94,
           y: 1,
         }}
-        transition={{
-          type: 'spring',
-          stiffness: 450,
-          damping: 15,
-          mass: 0.8,
-        }}
-        className={`relative px-6 py-3 font-mono font-bold text-xs tracking-wider uppercase m3-btn-expressive pointer-events-none flex items-center justify-center gap-2 active:outline-none focus:outline-none outline-none overflow-hidden ${colors} ${className}`}
+        transition={{ease: 'easeOut' }}
+        className={`relative px-6 py-3 font-mono font-bold text-xs tracking-wider uppercase m3-btn-expressive pointer-events-none flex items-center justify-center gap-2 active:outline-none focus:outline-none outline-none overflow-hidden transition-colors ease-out ${colors} ${className}`}
         style={{ pointerEvents: disabled ? 'none' : 'auto' }}
       >
         {children}

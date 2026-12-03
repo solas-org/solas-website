@@ -26,21 +26,16 @@ function SupportComponent() {
         {/* Support Grid: QR Left, Text Right */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center max-w-4xl mx-auto mb-16">
 
-          {/* LEFT COLUMN: Stylized Glass QR Code - col-span-5 */}
+          {/* LEFT COLUMN: QR Code GameCard - col-span-5 */}
           <div className="md:col-span-5 flex justify-center">
-            <div className="cursor-pointer" style={{ display: 'inline-flex' }}>
-              <motion.div
-                whileHover={{ scale: 1.02, rotate: 1 }}
-                className="p-6 rounded-2xl m3-glass flex flex-col items-center justify-center text-center relative w-full max-w-[280px] pointer-events-none"
-              >
-              {/* Scan target lines matching panel corners */}
-              <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-m3-primary rounded-tl-md" />
-              <div className="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-m3-primary rounded-tr-md" />
-              <div className="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-m3-primary rounded-bl-md" />
-              <div className="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-m3-primary rounded-br-md" />
+            <GameCard
+              accent="tertiary"
+              className="w-full max-w-[280px] flex flex-col items-center justify-center text-center p-8"
+              id="support-qr-card"
+            >
 
               {/* Polished custom geometric SVG QR mockup or Real Image */}
-              <div className="bg-white p-4 rounded-2xl shadow-inner m-6 w-44 h-44 flex items-center justify-center relative overflow-hidden">
+              <div className="bg-white p-4 rounded-2xl shadow-inner mb-6 w-44 h-44 flex items-center justify-center relative overflow-hidden">
                 <img
                   src={`${import.meta.env.BASE_URL}qr.png`}
                   alt="Донат QR"
@@ -50,11 +45,10 @@ function SupportComponent() {
                 />
               </div>
 
-              <span className="text-[10px] font-mono tracking-widest text-m3-primary uppercase flex items-center gap-1.5">
+              <span className="text-[10px] font-mono tracking-widest text-m3-tertiary uppercase flex items-center gap-1.5">
                 Сканируйте для доната
               </span>
-            </motion.div>
-            </div>
+            </GameCard>
           </div>
 
           {/* RIGHT COLUMN: Supporting Appeal - col-span-7 */}

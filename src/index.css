@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Unbounded:wght@400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=Jetbrains+Mono:wght@400;500;600;700&family=Unbounded:wght@400;500;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Onest";
-  --font-display: "Unbounded", "Onest", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Geologica";
+  --font-display: "Unbounded", "Geologica", sans-serif;
+  --font-mono: "Jetbrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-m3-primary: #D0BCFF;
   --color-m3-onPrimary: #381E72;
@@ -220,7 +220,7 @@
   transition: border-radius 0.7s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
 }
 .m3-btn-expressive:hover {
-  animation: morph-hover-1 4s ease-in-out infinite alternate;
+  animation: morph-hover-1 2.5s ease-in-out infinite alternate;
 }
 
 .m3-btn-expressive-reverse {
@@ -236,7 +236,7 @@
   transition: border-radius 0.7s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
 }
 .m3-btn-expressive-pill:hover {
-  animation: morph-hover-3 4s ease-in-out infinite alternate;
+  animation: morph-hover-3 2.5s ease-in-out infinite alternate;
 }
 
 @keyframes float {
