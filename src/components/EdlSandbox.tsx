@@ -68,16 +68,16 @@ const SelectedComponentItem = memo(function SelectedComponentItem({
   return (
     <motion.div
       key={comp.id}
-      layout
-      initial={{ opacity: 0, scale: 0.92, y: 10 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.85, y: -8 }}
+      initial={{ opacity: 0, height: 0, scale: 0.92, y: 10 }}
+      animate={{ opacity: 1, height: 'auto', scale: 1, y: 0 }}
+      exit={{ opacity: 0, height: 0, scale: 0.85, y: -8, marginBottom: 0, paddingTop: 0, paddingBottom: 0 }}
       transition={{
         type: 'spring',
-        stiffness: 240,
-        damping: 22,
-        mass: 0.6,
+        stiffness: 320,
+        damping: 26,
+        mass: 0.4,
       }}
+      style={{ willChange: 'transform, opacity, height', overflow: 'hidden' }}
       className="mb-2"
     >
       <div
@@ -318,14 +318,14 @@ function EdlSandboxComponent() {
                 </AnimatePresence>
 
                 {/* Empty state - separate fixed overlay */}
-                <AnimatePresence mode="sync">
+                <AnimatePresence mode="wait">
                   {selectedComponents.length === 0 && (
                     <motion.div
                       key="empty-overlay"
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ type: 'spring', stiffness: 180, damping: 20 }}
+                      transition={{ type: 'spring', stiffness: 280, damping: 24 }}
                       className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 pointer-events-none z-10"
                     >
                       <div className="w-16 h-16 flex items-center justify-center">
