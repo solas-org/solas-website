@@ -1,9 +1,10 @@
 import React, { useState, useMemo, useCallback, memo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus, Trash2, Database, Cpu, Component, Settings } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { EdlComponent, EntityType } from '../types';
 import { EDL_COMPONENTS_POOL } from '../data';
 import GameCard from './GameCard';
+import { EdlEntityStage, ShapeBadge, EmptyStateShape, BitmaskShapes } from './EdlShapes';
 
 // Memoized component for individual component items to prevent re-renders
 const ComponentItem = memo(function ComponentItem({
@@ -19,8 +20,16 @@ const ComponentItem = memo(function ComponentItem({
   onRemove: () => void;
   accentColor: 'tertiary' | 'primary';
 }) {
+  const [hovered, setHovered] = useState(false);
   return (
-    <div key={comp.id} id={`add-comp-${comp.id}`} className="cursor-pointer relative" style={{ display: 'inline-block' }}>
+    <div
+      key={comp.id}
+      id={`add-comp-${comp.id}`}
+      className="cursor-pointer relative"
+      style={{ display: 'inline-block' }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
       <button
         onClick={onAdd}
         disabled={isAdded}
@@ -32,8 +41,9 @@ const ComponentItem = memo(function ComponentItem({
               : 'bg-m3-primaryContainer/10 hover:bg-m3-primaryContainer/20 border-m3-primary/25 hover:border-m3-primary/60 text-m3-onPrimaryContainer cursor-pointer'
         }`}
       >
-        <div className="flex items-center justify-between w-full mb-1">
-          <span className="font-mono font-bold text-white text-xs">{comp.name}</span>
+        <div className="flex items-center justify-between w-full mb-1 gap-2">
+          <ShapeBadge kind={comp.type === 'data' ? 'data' : 'logic'} hovered={hovered && !isAdded} sizeRem={1.5} dim={isAdded} />
+          <span className="font-mono font-bold text-white text-xs mr-auto">{comp.name}</span>
           <Plus className={`w-4 h-4 shrink-0 transition-opacity ${accentColor === 'tertiary' ? 'text-m3-tertiary' : 'text-m3-primary'} ${!isAdded ? 'group-hover:opacity-100 opacity-0' : 'opacity-0'}`} />
         </div>
         <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
@@ -71,7 +81,8 @@ const SelectedComponentItem = memo(function SelectedComponentItem({
             : 'bg-m3-primaryContainer/25 border-m3-primary/35 text-m3-onPrimaryContainer'
         }`}
       >
-        <div className="flex flex-col gap-0.5 truncate pr-2">
+        <ShapeBadge kind={comp.type === 'data' ? 'data' : 'logic'} sizeRem={2} />
+        <div className="flex flex-col gap-0.5 truncate px-2.5 mr-auto min-w-0">
           <div className="flex items-center gap-2 truncate">
             <span className="truncate font-bold text-white">{comp.name}</span>
           </div>
@@ -113,6 +124,8 @@ function EdlSandboxComponent() {
       return isSelected ? '1' : '0';
     }).join('');
   }, [selectedComponents]);
+
+  const selectedIds = useMemo(() => new Set(selectedComponents.map(c => c.id)), [selectedComponents]);
 
   // Handle adding components - useCallback for stability
   const addComponent = useCallback((comp: EdlComponent) => {
@@ -242,66 +255,8 @@ function EdlSandboxComponent() {
           {/* TOP LEFT HERO: Visualizer Entity Orb Stage - col-span-7 */}
           <GameCard id="edl-visualizer-card" accent="secondary" className="lg:col-span-7 min-h-[460px] flex flex-col justify-between items-center text-center relative overflow-hidden p-8">
 
-            {/* Glowing Orb Canvas with rich morphing physics - Centered */}
-            <div className="relative w-52 h-52 flex items-center justify-center z-10 my-6 mx-auto" id="orb-visualizer-container">
-
-              {/* Outer orbits revolving */}
-              {entityType === 'Composition' && (
-                <>
-                  <div className="absolute inset-0 border-2 border-emerald-500/20 rounded-full animate-[spin_6s_linear_infinite]" />
-                  <div className="absolute inset-2 border-2 border-dashed border-cyan-400/30 rounded-full animate-[spin_4s_linear_infinite_reverse]" />
-
-                  {/* Satellites rotating */}
-                  <div className="absolute w-3.5 h-3.5 bg-cyan-400 rounded-full top-0 left-1/2 -ml-1.5 animate-pulse" />
-                  <div className="absolute w-2.5 h-2.5 bg-emerald-400 rounded-full bottom-0 left-1/2 -ml-1 animate-pulse" />
-                </>
-              )}
-              {entityType === 'Config' && (
-                <div className="absolute inset-2 border-2 border-dashed border-m3-tertiary/30 rounded-full animate-[spin_12s_linear_infinite]" />
-              )}
-              {entityType === 'System' && (
-                <div className="absolute inset-2 border-2 border-m3-primary/20 rounded-full animate-[spin_8s_linear_infinite]" />
-              )}
-
-              {/* Central Morphing Core with bouncy physics */}
-              <motion.div
-                animate={
-                  entityType === 'Empty'
-                    ? { borderRadius: '50%', scale: 0.85, backgroundColor: 'rgba(255,255,255,0.05)' }
-                    : entityType === 'Config'
-                    ? { borderRadius: '40% 60% 50% 50% / 50% 50% 40% 60%', scale: 1.08, backgroundColor: 'rgba(239, 184, 200, 0.18)' }
-                    : entityType === 'System'
-                    ? { borderRadius: '60% 40% 60% 40% / 40% 60% 40% 60%', scale: 1.08, backgroundColor: 'rgba(208, 188, 255, 0.18)' }
-                    : { borderRadius: '35% 65% 55% 45% / 45% 35% 65% 55%', scale: 1.15, backgroundColor: 'rgba(45, 212, 191, 0.18)' }
-                }
-                transition={{
-                  type: 'spring',
-                  stiffness: 160,
-                  damping: 8,
-                  mass: 0.9
-                }}
-                className={`w-40 h-40 border-2 backdrop-filter flex flex-col items-center justify-center transition-colors duration-500 ${
-                  entityType === 'Empty'
-                    ? 'border-white/15'
-                    : entityType === 'Config'
-                    ? 'border-m3-tertiary/60'
-                    : entityType === 'System'
-                    ? 'border-m3-primary/60'
-                    : 'border-emerald-400/60'
-                }`}
-              >
-                {/* Dynamic Icon */}
-                {entityType === 'Empty' && <Settings className="w-10 h-10 text-neutral-600 animate-spin" />}
-                {entityType === 'Config' && <Database className="w-12 h-12 text-m3-tertiary" />}
-                {entityType === 'System' && <Cpu className="w-12 h-12 text-m3-primary" />}
-                {entityType === 'Composition' && <Component className="w-12 h-12 text-teal-400" />}
-
-                {/* Subtitle dynamic display */}
-                <span className="text-xs font-mono font-bold text-white mt-3 uppercase tracking-wider block">
-                  {entityType === 'Empty' ? 'Entity' : entityType}
-                </span>
-              </motion.div>
-            </div>
+            {/* Material Shapes stage: морфящиеся фигуры m3e-shape + спутники под каждый тип сущности */}
+            <EdlEntityStage entityType={entityType} componentCount={selectedComponents.length} />
 
             {/* Description matching core state */}
             <div className="z-10 w-full flex flex-col items-center justify-center text-center mt-auto pt-2">
@@ -355,7 +310,7 @@ function EdlSandboxComponent() {
                       exit={{ opacity: 0 }}
                       className="text-center py-12 text-xs text-[#cac4d0]/50 border-2 border-dashed border-white/10 rounded-xl h-full flex flex-col items-center justify-center gap-2"
                     >
-                      <Settings className="w-8 h-8 text-white/20 animate-pulse" />
+                      <EmptyStateShape />
                       <span>Сущность пока пуста</span>
                       <span className="text-[10px] text-white/30">Выберите компоненты из библиотеки ниже</span>
                     </motion.div>
@@ -373,7 +328,8 @@ function EdlSandboxComponent() {
             </div>
 
             {/* Technical Diagnostics Footer */}
-            <div className="mt-4 pt-4 flex items-center justify-center font-mono text-[11px] text-[#cac4d0]">
+            <div className="mt-4 pt-4 flex flex-col items-center justify-center font-mono text-[11px] text-[#cac4d0]">
+              <BitmaskShapes items={EDL_COMPONENTS_POOL} selectedIds={selectedIds} />
               <span className="text-[12px] text-m3-primary font-bold bg-m3-primaryContainer/30 border-2 border-m3-primary/20 px-3 py-1 rounded-lg">
                 BITMASK INDEX: {bitmask.slice(0, 4)} {bitmask.slice(4, 8)} {bitmask.slice(8, 12)}
               </span>
