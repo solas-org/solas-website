@@ -68,10 +68,16 @@ const SelectedComponentItem = memo(function SelectedComponentItem({
   return (
     <motion.div
       key={comp.id}
-      initial={{ opacity: 0, scale: 0.95, y: 8 }}
+      layout
+      initial={{ opacity: 0, scale: 0.92, y: 10 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95, y: -4 }}
-      transition={{ type: 'tween', duration: 0.2, ease: 'easeOut' }}
+      exit={{ opacity: 0, scale: 0.85, y: -8 }}
+      transition={{
+        type: 'spring',
+        stiffness: 240,
+        damping: 22,
+        mass: 0.6,
+      }}
       className="mb-2"
     >
       <div
@@ -292,7 +298,7 @@ function EdlSandboxComponent() {
 
           {/* TOP RIGHT: Current Entity Attached Components - col-span-5 */}
           <GameCard id="edl-composition-card" accent="tertiary" className="lg:col-span-5 min-h-[460px] flex flex-col justify-between p-6">
-            <div>
+            <div className="relative">
               <div className="flex justify-center items-center mb-6">
                 <span className="font-display text-lg text-white">
                   Состав сущности
@@ -300,28 +306,34 @@ function EdlSandboxComponent() {
               </div>
 
               {/* Added Components list */}
-              <div className="h-[360px] overflow-y-auto pl-1 px-1.5 py-1.5 scrollbox bg-black/20 rounded-2xl">
-                <AnimatePresence initial={false} mode="popLayout">
-                  {selectedComponents.length === 0 ? (
+              <div className="h-[360px] overflow-y-auto pl-1 px-1.5 py-1.5 scrollbox bg-black/20 rounded-2xl relative">
+                <AnimatePresence initial={false} mode="sync">
+                  {selectedComponents.map(comp => (
+                    <SelectedComponentItem
+                      key={comp.id}
+                      comp={comp}
+                      onRemove={() => removeComponent(comp.id)}
+                    />
+                  ))}
+                </AnimatePresence>
+
+                {/* Empty state - separate fixed overlay */}
+                <AnimatePresence mode="sync">
+                  {selectedComponents.length === 0 && (
                     <motion.div
-                      key="empty-state"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="text-center py-12 text-xs text-[#cac4d0]/50 border-2 border-dashed border-white/10 rounded-xl h-full flex flex-col items-center justify-center gap-2"
+                      key="empty-overlay"
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ type: 'spring', stiffness: 180, damping: 20 }}
+                      className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 pointer-events-none z-10"
                     >
-                      <EmptyStateShape />
-                      <span>Сущность пока пуста</span>
+                      <div className="w-16 h-16 flex items-center justify-center">
+                        <EmptyStateShape />
+                      </div>
+                      <span className="text-xs text-[#cac4d0]/60 font-medium">Сущность пока пуста</span>
                       <span className="text-[10px] text-white/30">Выберите компоненты из библиотеки ниже</span>
                     </motion.div>
-                  ) : (
-                    selectedComponents.map(comp => (
-                      <SelectedComponentItem
-                        key={comp.id}
-                        comp={comp}
-                        onRemove={() => removeComponent(comp.id)}
-                      />
-                    ))
                   )}
                 </AnimatePresence>
               </div>
@@ -357,7 +369,7 @@ function EdlSandboxComponent() {
                     <ComponentItem
                       key={comp.id}
                       comp={comp}
-                      isAdded={selectedComponents.some(sc => sc.id === comp.id)}
+                      isAdded={selectedIds.has(comp.id)}
                       onAdd={() => addComponent(comp)}
                       onRemove={() => {}}
                       accentColor="tertiary"
@@ -376,7 +388,7 @@ function EdlSandboxComponent() {
                     <ComponentItem
                       key={comp.id}
                       comp={comp}
-                      isAdded={selectedComponents.some(sc => sc.id === comp.id)}
+                      isAdded={selectedIds.has(comp.id)}
                       onAdd={() => addComponent(comp)}
                       onRemove={() => {}}
                       accentColor="primary"
