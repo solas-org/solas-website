@@ -23,7 +23,7 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
         <div
           className="flex items-center gap-2 sm:gap-3 cursor-pointer group"
           onClick={() => setActiveTab('landing')}
-          id="orbitality-logo-container"
+          id="solas-logo-container"
         >
           <div className="relative w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg sm:rounded-xl group-hover:bg-m3-primary/20 transition-all duration-300">
             <img
@@ -37,9 +37,6 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
             <span className="font-display text-base sm:text-xl tracking-tight text-white group-hover:text-m3-primary transition-colors">
               Solas
             </span>
-            <span className="text-[10px] font-mono text-m3-tertiary tracking-wider uppercase -mt-1 hidden sm:block">
-              Game Engine
-            </span>
           </div>
         </div>
 
@@ -48,7 +45,7 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
           <button
             id="nav-tab-landing"
             onClick={() => setActiveTab('landing')}
-            className={`relative px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all duration-300 ${
+            className={`relative px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full text-m font-medium tracking-wide transition-all duration-300 ${
               activeTab === 'landing'
                 ? 'text-m3-onPrimaryContainer font-semibold'
                 : 'text-[#cac4d0] hover:text-white hover:bg-white/5'
@@ -57,7 +54,7 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
             {activeTab === 'landing' && (
               <motion.div
                 layoutId="active-nav-indicator"
-                className="absolute inset-0 bg-m3-primaryContainer border border-m3-primary/20 rounded-full -z-10"
+                className="absolute inset-0 bg-m3-primaryContainer rounded-full -z-10"
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               />
             )}
@@ -69,7 +66,7 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
           <button
             id="nav-tab-docs"
             onClick={() => setActiveTab('docs')}
-            className={`relative px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all duration-300 ${
+            className={`relative px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full text-m font-medium tracking-wide transition-all duration-300 ${
               activeTab === 'docs'
                 ? 'text-m3-onPrimaryContainer font-semibold'
                 : 'text-[#cac4d0] hover:text-white hover:bg-white/5'
@@ -78,7 +75,7 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
             {activeTab === 'docs' && (
               <motion.div
                 layoutId="active-nav-indicator"
-                className="absolute inset-0 bg-m3-primaryContainer border border-m3-primary/20 rounded-full -z-10"
+                className="absolute inset-0 bg-m3-primaryContainer rounded-full -z-10"
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
               />
             )}

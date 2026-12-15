@@ -104,14 +104,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--color-m3-background,#0b090f)] text-[var(--color-m3-onBackground,#ede8f5)] selection:bg-m3-primary selection:text-m3-onPrimary relative font-sans overflow-x-clip">
-      
-      
+
+
       <div className="relative z-10 flex flex-col min-h-screen">
         {/* Navigation Header */}
-        <Header 
-          activeTab={activeTab} 
-          setActiveTab={handleTabChange} 
-          onDownloadClick={handleDownloadTrigger} 
+        <Header
+          activeTab={activeTab}
+          setActiveTab={handleTabChange}
+          onDownloadClick={handleDownloadTrigger}
         />
 
         {/* Main viewport toggles with smooth non-jerking transitions */}
@@ -125,16 +125,16 @@ export default function App() {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Progressive top-to-bottom entrance reveal for sections */}
-              
+
               {/* 1. HERO GREETING BANNER */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, ease: 'easeOut' }}
               >
-                <Hero 
-                  onDocsClick={handleDocsClick} 
-                  onDownloadClick={handleDownloadTrigger} 
+                <Hero
+                  onDocsClick={handleDocsClick}
+                  onDownloadClick={handleDownloadTrigger}
                   engineVersion={engineVersion}
                 />
               </motion.div>
@@ -222,7 +222,7 @@ export default function App() {
       {/* EXPRESSIVE MATERIAL 3 DIALOG MODAL (SDK DOWNLOADS) */}
       <AnimatePresence>
         {showDownloadModal && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -230,7 +230,7 @@ export default function App() {
             onClick={() => setShowDownloadModal(false)}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md cursor-pointer"
           >
-            
+
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 25 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -250,7 +250,7 @@ export default function App() {
               </button>
 
               <div className="flex flex-col items-center text-center">
-                
+
                 {/* Visual Icon */}
                 <div className={`w-24 h-24 rounded-2xl flex items-center justify-center mb-4 shadow-lg `}>
                   <img

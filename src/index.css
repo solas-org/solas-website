@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=Jetbrains+Mono:wght@400;500;600;700&family=Dela+Gothic+One:wght@400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=Martian+Mono:wght@400;500;600;700&family=Dela+Gothic+One:wght@400;500;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Geologica";
   --font-display: "Dela Gothic One", "Geologica";
-  --font-mono: "Jetbrains Mono";
+  --font-mono: "Martian Mono";
 
   --color-m3-primary: #D0BCFF;
   --color-m3-onPrimary: #381E72;
@@ -29,7 +29,7 @@
 
 @layer base {
   body {
-    background-color: var(--color-m3-background, #0b090f);
+    background-color: var(--color-m3-background, #140901);
     color: var(--color-m3-onBackground, #ede8f5);
     font-family: var(--font-sans);
     overflow-x: hidden;
@@ -79,19 +79,19 @@
 }
 
 .m3-glass {
-  background: color-mix(in srgb, var(--color-m3-surface, #0f0c14) var(--m3-glass-opacity, 92%), transparent);
+  background: color-mix(in srgb, var(--color-m3-surface, #140901) var(--m3-glass-opacity, 92%), transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .m3-glass-secondary {
-  background: color-mix(in srgb, var(--color-m3-surface, #0f0c14) 97%, transparent);
+  background: color-mix(in srgb, var(--color-m3-surface, #140901) 97%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
 .m3-glass-accent {
-  background: color-mix(in srgb, var(--color-m3-primaryContainer, #4f378b) 18%, var(--color-m3-surface, #0f0c14));
+  background: color-mix(in srgb, var(--color-m3-primaryContainer, #4f378b) 18%, var(--color-m3-surface,#140901));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
