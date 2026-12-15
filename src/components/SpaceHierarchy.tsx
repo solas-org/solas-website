@@ -66,7 +66,7 @@ function SpaceHierarchyComponent() {
 
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-4 tracking-tight">
+          <h2 className="font-display text-2xl md:text-4xl text-white mt-4 tracking-tight">
             Изоляция локаций и зависимости
           </h2>
           <p className="mt-4 text-m text-[#cac4d0] max-w-xl mx-auto">
@@ -128,8 +128,8 @@ function SpaceHierarchyComponent() {
               <GameCard id="space-isolation-card" accent="tertiary" className="lg:col-span-7 min-h-[720px] flex flex-col justify-between">
                 <div>
                   <div className="flex justify-center items-center mb-6">
-                    <span className="text-xs font-mono font-bold text-m3-tertiary">
-                      INTERACTIVE SPACE MAP
+                    <span className="font-display text-lg text-white">
+                      Interactive space map
                     </span>
                   </div>
 
@@ -152,7 +152,7 @@ function SpaceHierarchyComponent() {
                         <div className="font-mono text-[9px] uppercase tracking-widest opacity-80">
                           Always Available
                         </div>
-                        <div className="font-display font-semibold text-sm flex items-center justify-center gap-1.5 mt-0.5">
+                        <div className="font-sans font-bold text-m flex items-center justify-center gap-1.5 mt-0.5">
                           <Unlock className="w-3.5 h-3.5" />
                           Global Space
                         </div>
@@ -280,9 +280,11 @@ function SpaceHierarchyComponent() {
               {/* Space Explanation Panel - col-span-5 */}
               <GameCard id="space-inspector-card" accent="tertiary" className="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                    <h3 className="font-display font-semibold text-lg text-white">
-                      Правила Инкапсуляции
-                    </h3>
+                  <div className="flex justify-center items-center mb-6">
+                    <span className="font-display text-lg text-white">
+                      Правила инкапсуляции
+                    </span>
+                  </div>
 
                   {/* Dynamic diagnosis based on active space selection */}
                   <div className="p-4 bg-white/3 rounded-2xl mb-5 space-y-3.5">
@@ -363,8 +365,8 @@ function SpaceHierarchyComponent() {
               <GameCard id="dependency-injection-card" accent="primary" className="lg:col-span-7 flex flex-col justify-between">
                 <div>
                   <div className="flex justify-center items-center mb-6">
-                    <span className="text-xs font-mono font-bold text-m3-primary">
-                      DEPENDENCY INJECTION FLOW
+                    <span className="font-display text-lg text-white">
+                      Dependency injection flow
                     </span>
                   </div>
 
@@ -390,7 +392,7 @@ function SpaceHierarchyComponent() {
                           <span className="font-mono text-xs font-bold text-white">
                             {node.name}
                           </span>
-                          <span className={`text-[9px] font-mono px-2 py-0.5 rounded-full ${
+                          <span className={`text-xs font-mono px-2 py-0.5 rounded-full ${
                             node.category === 'Logic' ? 'bg-m3-primaryContainer text-m3-onPrimaryContainer' : 'bg-m3-tertiaryContainer text-m3-onTertiaryContainer'
                           }`}>
                             {node.category}
@@ -433,7 +435,7 @@ function SpaceHierarchyComponent() {
 
                 {/* Control Action Trigger */}
                 <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-between border-t border-white/5 pt-5 z-10">
-                  <div className="text-xs text-[#cac4d0] font-mono">
+                  <div className="text-xs text-[#cac4d0] font-sans">
                     {injectStatus === 'idle' && 'Нажмите кнопку для симуляции связывания...'}
                     {injectStatus === 'running' && 'Идёт линковка C# Source-генератором...'}
                     {injectStatus === 'failed' && (
@@ -459,10 +461,12 @@ function SpaceHierarchyComponent() {
 
               {/* Explains Injections sidebar - col-span-5 */}
               <GameCard id="dependency-inspector-card" accent="primary" className="lg:col-span-5 flex flex-col justify-between">
-                <div>
-                    <h3 className="font-display font-semibold text-lg text-white">
-                      Как работает AutoInject?
-                    </h3>
+                  <div>
+                    <div className="flex justify-center items-center mb-6">
+                      <span className="font-display text-lg text-white">
+                        Как работает AutoInject?
+                      </span>
+                    </div>
 
                   <div className="space-y-4 text-xs text-[#cac4d0] leading-relaxed">
                     <p>

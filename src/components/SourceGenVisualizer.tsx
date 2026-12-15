@@ -236,7 +236,7 @@ function SourceGenVisualizerComponent() {
 
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-4 tracking-tight">
+          <h2 className="font-display text-2xl md:text-4xl text-white mt-4 tracking-tight">
             Генерация кода при компиляции
           </h2>
           <p className="mt-4 text-m text-[#cac4d0] max-w-2xl mx-auto">
@@ -250,9 +250,11 @@ function SourceGenVisualizerComponent() {
           {/* LEFT PANEL: Interactive Controls & Theory (col-span-5) */}
           <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
-              <span className="text-[15px] text-center font-mono font-bold tracking-widest text-m3-primary block uppercase">
-                Сферы применения автогенерации
-              </span>
+              <div className="flex justify-center items-center mb-6">
+                <span className="font-display text-lg text-white">
+                  Сферы применения автогенерации
+                </span>
+              </div>
 
               <div className="grid grid-cols-1 gap-3">
                 {features.map(f => {
@@ -272,8 +274,8 @@ function SourceGenVisualizerComponent() {
                           {f.icon}
                         </div>
                         <div>
-                          <h4 className="font-display font-extrabold text-sm">{f.title}</h4>
-                          <p className="text-[11px] opacity-80 line-clamp-1 mt-0.5">{f.shortDesc}</p>
+                          <h4 className="font-sans font-extrabold text-sm">{f.title}</h4>
+                          <p className="text-[11px] opacity-80 mt-0.5">{f.shortDesc}</p>
                         </div>
                       </div>
                     </button>
@@ -307,7 +309,7 @@ function SourceGenVisualizerComponent() {
             {/* Simulated compilation triggers */}
             <div className="p-4 bg-[var(--color-m3-surface,#141218)]/40 backdrop-blur-md rounded-2xl flex items-center justify-between gap-4 mt-4">
               <div className="flex-1">
-                <div className="flex justify-between items-center text-[12px] font-mono text-slate-400 mb-1.5">
+                <div className="flex justify-between items-center text-s font-sans text-slate-400 mb-1.5">
                   <span className={isCompiling ? "text-m3-primary animate-pulse" : "text-emerald-400"}>
                     {isCompiling ? `Сборка (${compileProgress}%)` : "Готов к генерации"}
                   </span>
@@ -336,7 +338,7 @@ function SourceGenVisualizerComponent() {
             <div className="h-full flex flex-col">
 
               {/* Simplified visual pipeline of generation */}
-              <div className="grid grid-cols-1 md:grid-cols-11 gap-2.5 items-center mb-6 py-4 bg-[var(--color-m3-surface,#141218)]/50 rounded-2xl px-4 text-center">
+              <div className="grid grid-cols-1 md:grid-cols-11 gap-2 items-center mb-3 py-4 bg-[var(--color-m3-surface,#141218)]/50 rounded-2xl px-4 text-center">
 
                 {/* Node 1: Clear C# code input */}
                 <div className="md:col-span-3 p-2.5 rounded-xl bg-white/3 border-2 border-white/5 flex flex-col items-center">

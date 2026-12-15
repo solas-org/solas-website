@@ -84,7 +84,7 @@ function EdlSandboxComponent() {
 
         {/* Header Title with MD3 Feel */}
         <div className="text-center mb-12">
-          <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-4 tracking-tight">
+          <h2 className="font-display text-2xl md:text-4xl text-white mt-4 tracking-tight">
             Entity | Data | Logic
           </h2>
           <p className="mt-4 text-m text-[#cac4d0] max-w-xxl mx-auto">
@@ -242,9 +242,9 @@ function EdlSandboxComponent() {
           {/* TOP RIGHT: Current Entity Attached Components - col-span-5 */}
           <GameCard id="edl-composition-card" accent="tertiary" className="lg:col-span-5 min-h-[460px] flex flex-col justify-between p-6">
             <div>
-              <div className="flex items-center justify-center mb-4">
-                <span className="text-xs font-mono font-bold text-m3-tertiary uppercase tracking-wider">
-                  СОСТАВ СУЩНОСТИ
+              <div className="flex justify-center items-center mb-6">
+                <span className="font-display text-lg text-white">
+                  Состав сущности
                 </span>
               </div>
 
@@ -312,23 +312,17 @@ function EdlSandboxComponent() {
 
           {/* BOTTOM ROW: Expressive Component Library Drawer - col-span-12 */}
           <GameCard id="edl-library-card" accent="primary" className="lg:col-span-12 p-8 overflow-hidden">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
-              <div>
-                <h3 className="font-display font-bold text-xl text-white flex items-center gap-2">
-                  <Database className="w-6 h-6 text-m3-primary" />
-                  Интерактивная Библиотека Компонентов
-                </h3>
-                <p className="text-xs text-[#cac4d0] mt-1">
-                  Кликайте по компонентам, чтобы динамически формировать состав и проверять реактивные изменения битовой маски.
-                </p>
-              </div>
+            <div className="flex justify-center items-center mb-6">
+              <span className="font-display text-lg text-white">
+                Интерактивная библиотека компонентов
+              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
               {/* Data Column */}
               <div className="space-y-3">
-                <span className="text-xs font-mono tracking-wider uppercase text-m3-tertiary font-bold block mb-2">
+                <span className="text-xs font-mono tracking-wider uppercase text-m3-onTertiaryContainer font-bold block mb-2 text-center bg-m3-tertiaryContainer/40 rounded-full py-1">
                   Любые данные
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -364,7 +358,7 @@ function EdlSandboxComponent() {
 
               {/* Logic Column */}
               <div className="space-y-3">
-                <span className="text-xs font-mono justify-center tracking-wider uppercase text-m3-primary font-bold block mb-2">
+                <span className="text-xs font-mono tracking-wider uppercase text-m3-onPrimaryContainer font-bold block mb-2 text-center bg-m3-primaryContainer/40 rounded-full py-1">
                   Игровая логика
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

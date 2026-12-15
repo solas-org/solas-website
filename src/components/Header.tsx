@@ -11,30 +11,30 @@ interface HeaderProps {
 
 function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
   return (
-    <motion.header 
+    <motion.header
       initial={{ opacity: 0, y: -25 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, type: 'spring', stiffness: 200, damping: 24 }}
       className="sticky top-2 sm:top-4 z-50 w-full max-w-7xl mx-auto px-2 sm:px-4"
     >
       <div className="w-full px-3 py-2 sm:px-6 sm:py-3 md:px-8 m3-glass rounded-2xl flex items-center justify-between gap-2">
-        
+
         {/* Logo */}
-        <div 
+        <div
           className="flex items-center gap-2 sm:gap-3 cursor-pointer group"
           onClick={() => setActiveTab('landing')}
           id="orbitality-logo-container"
         >
           <div className="relative w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center rounded-lg sm:rounded-xl group-hover:bg-m3-primary/20 transition-all duration-300">
-            <img 
+            <img
               src={`${import.meta.env.BASE_URL}logo_icon.svg`}
-              className="w-full h-full object-contain select-none" 
+              className="w-full h-full object-contain select-none"
               referrerPolicy="no-referrer"
               alt="Solas Logo"
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-display font-bold text-base sm:text-xl tracking-tight text-white group-hover:text-m3-primary transition-colors">
+            <span className="font-display text-base sm:text-xl tracking-tight text-white group-hover:text-m3-primary transition-colors">
               Solas
             </span>
             <span className="text-[10px] font-mono text-m3-tertiary tracking-wider uppercase -mt-1 hidden sm:block">
@@ -49,8 +49,8 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
             id="nav-tab-landing"
             onClick={() => setActiveTab('landing')}
             className={`relative px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all duration-300 ${
-              activeTab === 'landing' 
-                ? 'text-m3-onPrimaryContainer font-semibold' 
+              activeTab === 'landing'
+                ? 'text-m3-onPrimaryContainer font-semibold'
                 : 'text-[#cac4d0] hover:text-white hover:bg-white/5'
             }`}
           >
@@ -70,8 +70,8 @@ function HeaderComponent({ activeTab, setActiveTab }: HeaderProps) {
             id="nav-tab-docs"
             onClick={() => setActiveTab('docs')}
             className={`relative px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all duration-300 ${
-              activeTab === 'docs' 
-                ? 'text-m3-onPrimaryContainer font-semibold' 
+              activeTab === 'docs'
+                ? 'text-m3-onPrimaryContainer font-semibold'
                 : 'text-[#cac4d0] hover:text-white hover:bg-white/5'
             }`}
           >

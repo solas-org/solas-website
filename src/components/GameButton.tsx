@@ -49,7 +49,7 @@ function GameButtonComponent({
           y: 1,
         }}
         transition={{ease: 'easeOut' }}
-        className={`relative px-6 py-3 font-mono font-bold text-xs tracking-wider uppercase m3-btn-expressive pointer-events-none flex items-center justify-center gap-2 active:outline-none focus:outline-none outline-none overflow-hidden transition-colors ease-out ${colors} ${className}`}
+        className={`relative px-6 py-3 font-sans font-bold text-xs tracking-wider uppercase m3-btn-expressive pointer-events-none flex items-center justify-center gap-2 active:outline-none focus:outline-none outline-none overflow-hidden transition-colors ease-out ${colors} ${className}`}
         style={{ pointerEvents: disabled ? 'none' : 'auto' }}
       >
         {children}

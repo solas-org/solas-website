@@ -165,7 +165,7 @@ function RoadmapComponent() {
 
         {/* Section Header */}
         <div className="text-center mb-6">
-          <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-2 tracking-tight">
+          <h2 className="font-display text-2xl md:text-4xl text-white mt-2 tracking-tight">
             Роадмап проекта
           </h2>
           <p className="mt-3 text-m text-[#cac4d0] max-w-xl mx-auto">
@@ -259,7 +259,7 @@ function RoadmapComponent() {
 
                     {/* Caption underneath points - animates but doesn't handle hover */}
                     <div className={`mt-7 text-center select-none pointer-events-none ${isHovered ? 'scale-105' : ''} transition-transform`}>
-                      <p className={`text-xs font-semibold font-display tracking-tight ${
+                      <p className={`text-m font-semibold font-sans tracking-tight ${
                         module.status === 'completed' ? 'text-white' :
                         module.status === 'in-progress' ? 'text-m3-tertiary' : 'text-[#cac4d0]/70'
                       }`}>

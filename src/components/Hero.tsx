@@ -124,7 +124,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        className="font-display font-extrabold text-3xl sm:text-4xl md:text-6xl leading-tight md:leading-tight text-white tracking-tight max-w-4xl"
+        className="font-display text-3xl sm:text-4xl md:text-6xl leading-tight md:leading-tight text-white tracking-tight max-w-4xl"
       >
         <div className="crystal-glow-container">
           {/* Звёздочки вокруг заголовка */}
@@ -201,7 +201,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
                 </div>
               </div>
 
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
+              <h3 className="font-display text-2xl sm:text-3xl text-white mb-3">
                 Удобство разработки (DX)
               </h3>
               <p className="text-m text-[#cac4d0] leading-relaxed max-w-2xl">
@@ -224,7 +224,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
               <div className="w-14 h-14 bg-m3-tertiaryContainer/60 rounded-2xl flex items-center justify-center text-m3-tertiary mb-5">
                 <GitMerge className="w-7 h-7" />
               </div>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white mb-3">
+              <h3 className="font-display text-2xl sm:text-3xl text-white mb-3">
                 Простые слияния в Git
               </h3>
               <p className="text-m text-[#cac4d0] leading-relaxed">
@@ -246,7 +246,7 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
             </div>
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <h3 className="font-display font-bold text-xl md:text-3xl text-white">
+                <h3 className="font-display text-xl md:text-3xl text-white">
                   Разделение данных и логики
                 </h3>
               </div>

@@ -15,7 +15,7 @@ function SupportComponent() {
 
         {/* Module Header */}
         <div className="text-center mb-12">
-          <h2 className="font-display font-bold text-2xl md:text-4xl text-white mt-4 tracking-tight">
+          <h2 className="font-display text-2xl md:text-4xl text-white mt-4 tracking-tight">
             Поддержка
           </h2>
           <p className="mt-3 text-m text-[#cac4d0] max-w-lg mx-auto">
@@ -30,12 +30,12 @@ function SupportComponent() {
           <div className="md:col-span-5 flex justify-center">
             <GameCard
               accent="tertiary"
-              className="w-full max-w-[280px] flex flex-col items-center justify-center text-center p-8"
+              className="w-full max-w-[280px] flex flex-col items-center justify-center text-center p-5"
               id="support-qr-card"
             >
 
               {/* Polished custom geometric SVG QR mockup or Real Image */}
-              <div className="bg-white p-4 rounded-2xl shadow-inner mb-6 w-44 h-44 flex items-center justify-center relative overflow-hidden">
+              <div className="rounded-2xl mb-3 w-54 h-54 flex items-center justify-center relative overflow-hidden">
                 <img
                   src={`${import.meta.env.BASE_URL}qr.png`}
                   alt="Донат QR"
@@ -45,7 +45,7 @@ function SupportComponent() {
                 />
               </div>
 
-              <span className="text-[10px] font-mono tracking-widest text-m3-tertiary uppercase flex items-center gap-1.5">
+              <span className="text-xs font-sans tracking-widest text-m3-tertiary uppercase flex items-center gap-1.5">
                 Сканируйте для доната
               </span>
             </GameCard>
@@ -53,7 +53,7 @@ function SupportComponent() {
 
           {/* RIGHT COLUMN: Supporting Appeal - col-span-7 */}
           <div className="md:col-span-7 space-y-5 text-center md:text-left">
-            <h3 className="font-display font-bold text-lg md:text-xl text-white flex items-center justify-center md:justify-start gap-2.5">
+            <h3 className="font-display text-lg md:text-xl text-white flex items-center justify-center md:justify-start gap-2.5">
               Помогите создать движок мечты
             </h3>
 
@@ -74,7 +74,7 @@ function SupportComponent() {
                 СДЕЛАТЬ ДОНАТ
               </GameButton>
 
-              <span className="text-[12px] font-mono text-[#cac4d0]/60 max-w-[200px] text-center sm:text-left">
+              <span className="text-s font-sans text-[#cac4d0]/60 max-w-[200px] text-center sm:text-left">
                 Cloud Tips
               </span>
             </div>
@@ -85,7 +85,7 @@ function SupportComponent() {
         {/* BOTTOM SECTION: Social Network Blob Card */}
         <GameCard className="max-w-4xl mx-auto text-center md:flex-row items-center justify-between items-center p-12" id="social-networks-container">
             <div className="text-left relative z-10 max-w-lg">
-              <h3 className="font-display font-semibold text-2xl md:text-3xl text-white mb-2">
+              <h3 className="font-display text-2xl md:text-3xl text-white mb-2">
                 Соцсети проекта
               </h3>
               <p className="text-sm text-[#cac4d0] leading-relaxed">
