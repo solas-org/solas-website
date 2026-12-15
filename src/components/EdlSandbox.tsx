@@ -1,9 +1,93 @@
-import React, { useState, useMemo, memo } from 'react';
+import React, { useState, useMemo, useCallback, memo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, Trash2, Database, Cpu, Component, Settings } from 'lucide-react';
 import { EdlComponent, EntityType } from '../types';
 import { EDL_COMPONENTS_POOL } from '../data';
 import GameCard from './GameCard';
+
+// Memoized component for individual component items to prevent re-renders
+const ComponentItem = memo(function ComponentItem({
+  comp,
+  isAdded,
+  onAdd,
+  onRemove,
+  accentColor
+}: {
+  comp: EdlComponent;
+  isAdded: boolean;
+  onAdd: () => void;
+  onRemove: () => void;
+  accentColor: 'tertiary' | 'primary';
+}) {
+  return (
+    <div key={comp.id} id={`add-comp-${comp.id}`} className="cursor-pointer relative" style={{ display: 'inline-block' }}>
+      <button
+        onClick={onAdd}
+        disabled={isAdded}
+        className={`text-left p-3 rounded-2xl text-xs flex flex-col justify-between transition-all w-full ${!isAdded ? 'group' : ''} ${
+          isAdded
+            ? 'text-[#cac4d0]/40 cursor-not-allowed opacity-50 pointer-events-none'
+            : accentColor === 'tertiary'
+              ? 'bg-m3-tertiaryContainer/10 hover:bg-m3-tertiaryContainer/20 border-m3-tertiary/25 hover:border-m3-tertiary/60 text-m3-onTertiaryContainer cursor-pointer'
+              : 'bg-m3-primaryContainer/10 hover:bg-m3-primaryContainer/20 border-m3-primary/25 hover:border-m3-primary/60 text-m3-onPrimaryContainer cursor-pointer'
+        }`}
+      >
+        <div className="flex items-center justify-between w-full mb-1">
+          <span className="font-mono font-bold text-white text-xs">{comp.name}</span>
+          <Plus className={`w-4 h-4 shrink-0 transition-opacity ${accentColor === 'tertiary' ? 'text-m3-tertiary' : 'text-m3-primary'} ${!isAdded ? 'group-hover:opacity-100 opacity-0' : 'opacity-0'}`} />
+        </div>
+        <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
+      </button>
+      {!isAdded && (
+        <div className="absolute inset-0 -m-3 pointer-events-none">
+          <div className="w-full h-full rounded-2xl hover:scale-[1.04] active:scale-[0.98] transition-transform duration-150 ease-out pointer-events-none" />
+        </div>
+      )}
+    </div>
+  );
+});
+
+// Memoized component for selected component display
+const SelectedComponentItem = memo(function SelectedComponentItem({
+  comp,
+  onRemove
+}: {
+  comp: EdlComponent;
+  onRemove: () => void;
+}) {
+  return (
+    <motion.div
+      key={comp.id}
+      initial={{ opacity: 0, scale: 0.95, y: 8 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95, y: -4 }}
+      transition={{ type: 'tween', duration: 0.2, ease: 'easeOut' }}
+      className="mb-2"
+    >
+      <div
+        className={`p-3 mx-1 border-2 border-dashed rounded-xl flex items-center justify-between text-xs font-mono font-medium ${
+          comp.type === 'data'
+            ? 'bg-m3-tertiaryContainer/25 border-m3-tertiary/35 text-m3-onTertiaryContainer'
+            : 'bg-m3-primaryContainer/25 border-m3-primary/35 text-m3-onPrimaryContainer'
+        }`}
+      >
+        <div className="flex flex-col gap-0.5 truncate pr-2">
+          <div className="flex items-center gap-2 truncate">
+            <span className="truncate font-bold text-white">{comp.name}</span>
+          </div>
+          <span className="text-[10px] text-[#cac4d0]/70 truncate">{comp.description}</span>
+        </div>
+        <button
+          id={`remove-comp-${comp.id}`}
+          onClick={onRemove}
+          className="text-[#cac4d0] hover:text-red-400 p-1.5 rounded-lg hover:bg-white/10 transition-all outline-none shrink-0 cursor-pointer"
+        >
+          <Trash2 className="w-4 h-4" />
+        </button>
+      </div>
+    </motion.div>
+  );
+});
 
 function EdlSandboxComponent() {
   const [selectedComponents, setSelectedComponents] = useState<EdlComponent[]>([
@@ -11,7 +95,7 @@ function EdlSandboxComponent() {
     EDL_COMPONENTS_POOL[2], // HealthData
   ]);
 
-  // Determine entity type based on composition
+  // Determine entity type based on composition - memoized
   const entityType = useMemo((): EntityType | 'Empty' => {
     if (selectedComponents.length === 0) return 'Empty';
     const hasData = selectedComponents.some(c => c.type === 'data');
@@ -22,7 +106,7 @@ function EdlSandboxComponent() {
     return 'System';
   }, [selectedComponents]);
 
-  // Generate binary bitmask based on selected item indices
+  // Generate binary bitmask based on selected item indices - memoized
   const bitmask = useMemo(() => {
     return EDL_COMPONENTS_POOL.map(poolComponent => {
       const isSelected = selectedComponents.some(sc => sc.id === poolComponent.id);
@@ -30,19 +114,21 @@ function EdlSandboxComponent() {
     }).join('');
   }, [selectedComponents]);
 
-  // Handle adding components
-  const addComponent = (comp: EdlComponent) => {
-    if (selectedComponents.some(sc => sc.id === comp.id)) return;
-    setSelectedComponents([...selectedComponents, comp]);
-  };
+  // Handle adding components - useCallback for stability
+  const addComponent = useCallback((comp: EdlComponent) => {
+    setSelectedComponents(prev => {
+      if (prev.some(sc => sc.id === comp.id)) return prev;
+      return [...prev, comp];
+    });
+  }, []);
 
-  // Handle removing components
-  const removeComponent = (id: string) => {
-    setSelectedComponents(selectedComponents.filter(c => c.id !== id));
-  };
+  // Handle removing components - useCallback for stability
+  const removeComponent = useCallback((id: string) => {
+    setSelectedComponents(prev => prev.filter(c => c.id !== id));
+  }, []);
 
-  // Preset loading helpers to let developers play instantly!
-  const loadPreset = (type: EntityType | 'Empty') => {
+  // Preset loading helpers - useCallback for stability
+  const loadPreset = useCallback((type: EntityType | 'Empty') => {
     if (type === 'Empty') {
       setSelectedComponents([]);
       return;
@@ -59,24 +145,68 @@ function EdlSandboxComponent() {
         EDL_COMPONENTS_POOL[11], // RenderSystem
       ]);
     }
-  };
+  }, []);
 
-  // Check active presets for visual highlighting
+  // Check active presets for visual highlighting - memoized
   const isPresetEmptyActive = useMemo(() => selectedComponents.length === 0, [selectedComponents]);
+  const isPresetConfigActive = useMemo(() =>
+    selectedComponents.length > 0 && selectedComponents.every(c => c.type === 'data'),
+    [selectedComponents]
+  );
+  const isPresetSystemActive = useMemo(() =>
+    selectedComponents.length > 0 && selectedComponents.every(c => c.type === 'logic'),
+    [selectedComponents]
+  );
+  const isPresetCompositionActive = useMemo(() =>
+    selectedComponents.length > 0 &&
+    selectedComponents.some(c => c.type === 'data') &&
+    selectedComponents.some(c => c.type === 'logic'),
+    [selectedComponents]
+  );
 
-  const isPresetConfigActive = useMemo(() => {
-    return selectedComponents.length > 0 && selectedComponents.every(c => c.type === 'data');
-  }, [selectedComponents]);
+  // Memoize data and logic component arrays to avoid re-filtering on every render
+  const dataComponents = useMemo(() => EDL_COMPONENTS_POOL.filter(c => c.type === 'data'), []);
+  const logicComponents = useMemo(() => EDL_COMPONENTS_POOL.filter(c => c.type === 'logic'), []);
 
-  const isPresetSystemActive = useMemo(() => {
-    return selectedComponents.length > 0 && selectedComponents.every(c => c.type === 'logic');
-  }, [selectedComponents]);
-
-  const isPresetCompositionActive = useMemo(() => {
-    return selectedComponents.length > 0 &&
-           selectedComponents.some(c => c.type === 'data') &&
-           selectedComponents.some(c => c.type === 'logic');
-  }, [selectedComponents]);
+  // Memoize preset buttons
+  const presetButtons = useMemo(() => [
+    {
+      id: 'preset-empty',
+      label: 'Очистить Сущность',
+      isActive: isPresetEmptyActive,
+      className: isPresetEmptyActive
+        ? 'bg-white/20 text-white font-bold'
+        : 'bg-white/5 text-[#ede8f5] hover:bg-white/10',
+      onClick: () => loadPreset('Empty'),
+    },
+    {
+      id: 'preset-config',
+      label: 'Config (Только Data)',
+      isActive: isPresetConfigActive,
+      className: isPresetConfigActive
+        ? 'bg-m3-tertiary text-m3-onTertiary font-bold'
+        : 'bg-m3-tertiaryContainer/40 text-m3-onTertiaryContainer hover:bg-m3-tertiaryContainer/60',
+      onClick: () => loadPreset('Config'),
+    },
+    {
+      id: 'preset-system',
+      label: 'System (Только Logic)',
+      isActive: isPresetSystemActive,
+      className: isPresetSystemActive
+        ? 'bg-m3-primary text-m3-onPrimary font-bold'
+        : 'bg-m3-primaryContainer/40 text-m3-onPrimaryContainer hover:bg-m3-primaryContainer/60',
+      onClick: () => loadPreset('System'),
+    },
+    {
+      id: 'preset-composition',
+      label: 'Composition (Data + Logic)',
+      isActive: isPresetCompositionActive,
+      className: isPresetCompositionActive
+        ? 'bg-teal-500 text-slate-950 font-bold'
+        : 'bg-cyan-950/40 text-cyan-200 hover:bg-cyan-900/60',
+      onClick: () => loadPreset('Composition'),
+    },
+  ], [isPresetEmptyActive, isPresetConfigActive, isPresetSystemActive, isPresetCompositionActive, loadPreset]);
 
   return (
     <section className="py-16 md:py-24 relative bg-transparent">
@@ -92,52 +222,18 @@ function EdlSandboxComponent() {
           </p>
         </div>
 
-        {/* Preset selections */}
+        {/* Preset selections - memoized */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">
-          <button
-            id="preset-empty"
-            onClick={() => loadPreset('Empty')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${
-              isPresetEmptyActive
-                ? 'bg-white/20 text-white font-bold'
-                : 'bg-white/5 text-[#ede8f5] hover:bg-white/10'
-            }`}
-          >
-            Очистить Сущность
-          </button>
-          <button
-            id="preset-config"
-            onClick={() => loadPreset('Config')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${
-              isPresetConfigActive
-                ? 'bg-m3-tertiary text-m3-onTertiary font-bold'
-                : 'bg-m3-tertiaryContainer/40 text-m3-onTertiaryContainer hover:bg-m3-tertiaryContainer/60'
-            }`}
-          >
-            Config (Только Data)
-          </button>
-          <button
-            id="preset-system"
-            onClick={() => loadPreset('System')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${
-              isPresetSystemActive
-                ? 'bg-m3-primary text-m3-onPrimary font-bold'
-                : 'bg-m3-primaryContainer/40 text-m3-onPrimaryContainer hover:bg-m3-primaryContainer/60'
-            }`}
-          >
-            System (Только Logic)
-          </button>
-          <button
-            id="preset-composition"
-            onClick={() => loadPreset('Composition')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${
-              isPresetCompositionActive
-                ? 'bg-teal-500 text-slate-950 font-bold'
-                : 'bg-cyan-950/40 text-cyan-200 hover:bg-cyan-900/60'
-            }`}
-          >
-            Composition (Data + Logic)
-          </button>
+          {presetButtons.map(btn => (
+            <button
+              key={btn.id}
+              id={btn.id}
+              onClick={btn.onClick}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all outline-none focus:outline-none focus:ring-0 ${btn.className}`}
+            >
+              {btn.label}
+            </button>
+          ))}
         </div>
 
         {/* Sandbox Content Block - Expressive Material 3 Bento Grid */}
@@ -265,36 +361,11 @@ function EdlSandboxComponent() {
                     </motion.div>
                   ) : (
                     selectedComponents.map(comp => (
-                      <motion.div
+                      <SelectedComponentItem
                         key={comp.id}
-                        initial={{ opacity: 0, scale: 0.95, y: 8 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95, y: -4 }}
-                        transition={{ type: 'tween', duration: 0.2, ease: 'easeOut' }}
-                        className="mb-2"
-                      >
-                        <div
-                          className={`p-3 mx-1 border-2 border-dashed rounded-xl flex items-center justify-between text-xs font-mono font-medium ${
-                            comp.type === 'data'
-                              ? 'bg-m3-tertiaryContainer/25 border-m3-tertiary/35 text-m3-onTertiaryContainer'
-                              : 'bg-m3-primaryContainer/25 border-m3-primary/35 text-m3-onPrimaryContainer'
-                          }`}
-                        >
-                          <div className="flex flex-col gap-0.5 truncate pr-2">
-                            <div className="flex items-center gap-2 truncate">
-                              <span className="truncate font-bold text-white">{comp.name}</span>
-                            </div>
-                            <span className="text-[10px] text-[#cac4d0]/70 truncate">{comp.description}</span>
-                          </div>
-                          <button
-                            id={`remove-comp-${comp.id}`}
-                            onClick={() => removeComponent(comp.id)}
-                            className="text-[#cac4d0] hover:text-red-400 p-1.5 rounded-lg hover:bg-white/10 transition-all outline-none shrink-0 cursor-pointer"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </motion.div>
+                        comp={comp}
+                        onRemove={() => removeComponent(comp.id)}
+                      />
                     ))
                   )}
                 </AnimatePresence>
@@ -326,33 +397,16 @@ function EdlSandboxComponent() {
                   Любые данные
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {EDL_COMPONENTS_POOL.filter(c => c.type === 'data').map(comp => {
-                    const isAdded = selectedComponents.some(sc => sc.id === comp.id);
-                    return (
-                      <div key={comp.id} id={`add-comp-${comp.id}`} className="cursor-pointer" style={{ display: 'inline-block' }}>
-                        <button
-                          onClick={() => addComponent(comp)}
-                          disabled={isAdded}
-                          className={`text-left p-3 rounded-2xl text-xs flex flex-col justify-between transition-all w-full ${!isAdded ? 'group' : ''} ${
-                            isAdded
-                              ? 'text-[#cac4d0]/40 cursor-not-allowed opacity-50 pointer-events-none'
-                              : 'bg-m3-tertiaryContainer/10 hover:bg-m3-tertiaryContainer/20 border-m3-tertiary/25 hover:border-m3-tertiary/60 text-m3-onTertiaryContainer cursor-pointer'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between w-full mb-1">
-                            <span className="font-mono font-bold text-white text-xs">{comp.name}</span>
-                            <Plus className={`w-4 h-4 shrink-0 transition-opacity text-m3-tertiary ${!isAdded ? 'group-hover:opacity-100 opacity-0' : 'opacity-0'}`} />
-                          </div>
-                          <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
-                        </button>
-                        {!isAdded && (
-                          <div className="absolute inset-0 -m-3 pointer-events-none">
-                            <div className="w-full h-full rounded-2xl hover:scale-[1.04] active:scale-[0.98] transition-transform duration-150 ease-out pointer-events-none" />
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                  {dataComponents.map(comp => (
+                    <ComponentItem
+                      key={comp.id}
+                      comp={comp}
+                      isAdded={selectedComponents.some(sc => sc.id === comp.id)}
+                      onAdd={() => addComponent(comp)}
+                      onRemove={() => {}}
+                      accentColor="tertiary"
+                    />
+                  ))}
                 </div>
               </div>
 
@@ -362,33 +416,16 @@ function EdlSandboxComponent() {
                   Игровая логика
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {EDL_COMPONENTS_POOL.filter(c => c.type === 'logic').map(comp => {
-                    const isAdded = selectedComponents.some(sc => sc.id === comp.id);
-                    return (
-                      <div key={comp.id} id={`add-comp-${comp.id}`} className="cursor-pointer relative" style={{ display: 'inline-block' }}>
-                        <button
-                          onClick={() => addComponent(comp)}
-                          disabled={isAdded}
-                          className={`text-left p-3 rounded-2xl text-xs flex flex-col justify-between transition-all w-full ${!isAdded ? 'group' : ''} ${
-                            isAdded
-                              ? 'text-[#cac4d0]/40 cursor-not-allowed opacity-50 pointer-events-none'
-                              : 'bg-m3-primaryContainer/10 hover:bg-m3-primaryContainer/20 border-m3-primary/25 hover:border-m3-primary/60 text-m3-onPrimaryContainer cursor-pointer'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between w-full mb-1">
-                            <span className="font-mono font-bold text-white text-xs">{comp.name}</span>
-                            <Plus className={`w-4 h-4 shrink-0 transition-opacity text-m3-primary ${!isAdded ? 'group-hover:opacity-100 opacity-0' : 'opacity-0'}`} />
-                          </div>
-                          <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
-                        </button>
-                        {!isAdded && (
-                          <div className="absolute inset-0 -m-3 pointer-events-none">
-                            <div className="w-full h-full rounded-2xl hover:scale-[1.04] active:scale-[0.98] transition-transform duration-150 ease-out pointer-events-none" />
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
+                  {logicComponents.map(comp => (
+                    <ComponentItem
+                      key={comp.id}
+                      comp={comp}
+                      isAdded={selectedComponents.some(sc => sc.id === comp.id)}
+                      onAdd={() => addComponent(comp)}
+                      onRemove={() => {}}
+                      accentColor="primary"
+                    />
+                  ))}
                 </div>
               </div>
 

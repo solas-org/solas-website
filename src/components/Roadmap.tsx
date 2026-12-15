@@ -27,6 +27,16 @@ function RoadmapComponent() {
   const scrollSpeedRef = useRef<number>(0);
   const rafIdRef = useRef<number | null>(null);
 
+  // Cleanup raf on unmount
+  useEffect(() => {
+    return () => {
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
+    };
+  }, []);
+
   // Detect mobile
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 1024);
@@ -54,7 +64,7 @@ function RoadmapComponent() {
     setHoveredModuleId(null);
   };
 
-  const startEdgeScrollLoop = () => {
+  const startEdgeScrollLoop = useCallback(() => {
     if (rafIdRef.current) return;
     const tick = () => {
       if (scrollSpeedRef.current !== 0 && scrollRef.current && !isDragging) {
@@ -65,9 +75,9 @@ function RoadmapComponent() {
       }
     };
     rafIdRef.current = requestAnimationFrame(tick);
-  };
+  }, [isDragging]);
 
-  const handleContainerMouseMove = (e: React.MouseEvent) => {
+  const handleContainerMouseMove = useCallback((e: React.MouseEvent) => {
     if (!isMobile) return;
     if (!scrollRef.current || !containerRef.current || isDragging) {
       scrollSpeedRef.current = 0;
@@ -91,16 +101,20 @@ function RoadmapComponent() {
     if (scrollSpeedRef.current !== 0 && !rafIdRef.current) {
       startEdgeScrollLoop();
     }
-  };
+  }, [isMobile, isDragging, startEdgeScrollLoop]);
 
-  const handleContainerMouseLeave = () => {
+  const handleContainerMouseLeave = useCallback(() => {
     if (!isMobile) return;
     scrollSpeedRef.current = 0;
+    if (rafIdRef.current) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
     setIsDragging(false);
     setOverscrollX(0);
-  };
+  }, [isMobile]);
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handleMouseDown = useCallback((e: React.MouseEvent) => {
     if (!isMobile) return;
     if (!scrollRef.current) return;
     setIsDragging(true);
@@ -109,15 +123,20 @@ function RoadmapComponent() {
     scrollRef.current.style.scrollBehavior = 'auto';
     setScrollLeft(scrollRef.current.scrollLeft);
     setHasMoved(false);
-  };
+  }, [isMobile]);
 
-  const handleMouseUp = () => {
+  const handleMouseUp = useCallback(() => {
     if (!isMobile) return;
     setIsDragging(false);
+    scrollSpeedRef.current = 0;
+    if (rafIdRef.current) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
     setOverscrollX(0);
-  };
+  }, [isMobile]);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
     if (!isMobile) return;
     if (!isDragging || !scrollRef.current) return;
     e.preventDefault();
@@ -144,7 +163,7 @@ function RoadmapComponent() {
       scrollRef.current.scrollLeft = targetScrollLeft;
       setOverscrollX(0);
     }
-  };
+  }, [isMobile, isDragging, startEdgeScrollLoop]);
 
   const lastCompletedIndex = ROADMAP_MODULES.reduce((lastIdx, module, idx) => {
     return module.status === 'completed' ? idx : lastIdx;

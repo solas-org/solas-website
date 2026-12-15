@@ -1,9 +1,20 @@
-import React, { useState, useMemo, memo } from 'react';
+import React, { useState, useMemo, useCallback, memo } from 'react';
 import { motion } from 'motion/react';
 import { Network, Lock, Unlock, ArrowRight, AlertCircle, Play, Layers, CheckCircle2 } from 'lucide-react';
 import { SPACE_NODES, DEPENDENCY_NODES } from '../data';
 import GameCard from './GameCard';
 import GameButton from './GameButton';
+
+// Pre-compute parent-child relationships to avoid repeated filtering
+const spaceNodeMap = new Map(SPACE_NODES.map(n => [n.id, n]));
+const childrenMap = new Map<string, string[]>();
+SPACE_NODES.forEach(node => {
+  if (node.parentId) {
+    const children = childrenMap.get(node.parentId) || [];
+    children.push(node.id);
+    childrenMap.set(node.parentId, children);
+  }
+});
 
 function SpaceHierarchyComponent() {
   const [activeTab, setActiveTab] = useState<'spaces' | 'injects'>('spaces');
@@ -11,13 +22,8 @@ function SpaceHierarchyComponent() {
   const [isInjectRunning, setIsInjectRunning] = useState(false);
   const [injectStatus, setInjectStatus] = useState<'idle' | 'running' | 'completed' | 'failed'>('idle');
 
-  // Determine accessibility rules for space selection
-  // "Пространство имеет доступ к своим корневым и дочерним пространствам в текущей ветке иерархии + к Global Space"
-  // "Из одного локального пространства нельзя получить доступ к сущностям другого локального пространства, если они не находятся в одной иерархии."
+  // Determine accessibility rules for space selection - optimized with pre-computed maps
   const accessibilityMap = useMemo(() => {
-    const selectedNode = SPACE_NODES.find(n => n.id === selectedSpaceId);
-    if (!selectedNode) return {};
-
     const accessibleIds: Record<string, boolean> = {};
 
     // Always can access Global Space
@@ -26,39 +32,46 @@ function SpaceHierarchyComponent() {
     // Can access itself
     accessibleIds[selectedSpaceId] = true;
 
-    // Helper to traverse UP to absolute parent
-    const traverseUp = (id: string) => {
-      const node = SPACE_NODES.find(n => n.id === id);
+    // Traverse UP to absolute parent using map
+    let currentId = selectedSpaceId;
+    while (true) {
+      const node = spaceNodeMap.get(currentId);
       if (node && node.parentId) {
         accessibleIds[node.parentId] = true;
-        traverseUp(node.parentId);
+        currentId = node.parentId;
+      } else {
+        break;
       }
-    };
-    traverseUp(selectedSpaceId);
+    }
 
-    // Helper to traverse DOWN to children and grandchildren
+    // Traverse DOWN to children and grandchildren using map
     const traverseDown = (id: string) => {
-      const children = SPACE_NODES.filter(n => n.parentId === id);
-      children.forEach(child => {
-        accessibleIds[child.id] = true;
-        traverseDown(child.id);
-      });
+      const children = childrenMap.get(id);
+      if (children) {
+        children.forEach(childId => {
+          accessibleIds[childId] = true;
+          traverseDown(childId);
+        });
+      }
     };
     traverseDown(selectedSpaceId);
 
     return accessibleIds;
   }, [selectedSpaceId]);
 
-  // Run Dependency Inject Simulation
-  const handleRunInject = () => {
+  // Run Dependency Inject Simulation - useCallback for stability
+  const handleRunInject = useCallback(() => {
     setIsInjectRunning(true);
     setInjectStatus('running');
     setTimeout(() => {
-      // Find out if we succeeded (we have 'missing-ui-system' which means error in build!)
       setInjectStatus('failed');
       setIsInjectRunning(false);
     }, 2000);
-  };
+  }, []);
+
+  // Memoize space nodes for rendering
+  const spaceNodes = useMemo(() => SPACE_NODES, []);
+  const dependencyNodes = useMemo(() => DEPENDENCY_NODES, []);
 
   return (
     <section className="py-16 md:py-24 relative">
@@ -291,14 +304,14 @@ function SpaceHierarchyComponent() {
                     <div>
                       <span className="text-[10px] font-mono text-[#918d96] block uppercase">Выбранная локация:</span>
                       <span className="text-sm font-semibold text-white">
-                        {SPACE_NODES.find(n => n.id === selectedSpaceId)?.name}
+                        {spaceNodes.find(n => n.id === selectedSpaceId)?.name}
                       </span>
                     </div>
 
                     <div>
                       <span className="text-[10px] font-mono text-[#918d96] block uppercase">Доступные Пространства:</span>
                       <div className="flex flex-wrap gap-1 mt-1">
-                        {SPACE_NODES.map(node => (
+                        {spaceNodes.map(node => (
                           accessibilityMap[node.id] && (
                             <span key={node.id} className="text-[11px] font-mono px-2 py-0.5 bg-[#4f378b]/20 text-m3-primary rounded-full flex items-center gap-1">
                               <Unlock className="w-2.5 h-2.5 text-[#a855f7]" />
@@ -312,7 +325,7 @@ function SpaceHierarchyComponent() {
                     <div>
                       <span className="text-[10px] font-mono text-[#918d96] block uppercase">Заблокированные ветки:</span>
                       <div className="flex flex-wrap gap-1 mt-1">
-                        {SPACE_NODES.map(node => (
+                        {spaceNodes.map(node => (
                           !accessibilityMap[node.id] && (
                             <span key={node.id} className="text-[11px] font-mono px-2 py-0.5 bg-red-950/20 text-red-400 rounded-full flex items-center gap-1">
                               <Lock className="w-2.5 h-2.5" />
@@ -326,7 +339,7 @@ function SpaceHierarchyComponent() {
                     <div>
                       <span className="text-[10px] font-mono text-[#918d96] block uppercase">Сущности внутри лога:</span>
                       <div className="grid grid-cols-1 gap-1.5 mt-1.5">
-                        {SPACE_NODES.find(n => n.id === selectedSpaceId)?.entities.map(ent => (
+                        {spaceNodes.find(n => n.id === selectedSpaceId)?.entities.map(ent => (
                           <div key={ent} className="text-xs font-mono p-1.5 bg-black/30 rounded-lg text-white border-2 border-white/5 flex items-center justify-between">
                             <span>{ent}</span>
                             <span className="text-[9px] text-m3-tertiary uppercase font-bold tracking-wider">Registered</span>
@@ -372,7 +385,7 @@ function SpaceHierarchyComponent() {
 
                   {/* Visual flowchart graph of dependencies */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {DEPENDENCY_NODES.map(node => (
+                    {dependencyNodes.map(node => (
                       <div
                         key={node.id}
                         className={`p-3.5 rounded-2xl flex flex-col justify-between transition-all relative overflow-hidden ${

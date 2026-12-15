@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Download, BookOpen, CodeXml, GitMerge, Gamepad2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import GameCard from './GameCard';
@@ -10,107 +10,42 @@ interface HeroProps {
   engineVersion: string;
 }
 
-// Компонент иконки звёздочки из Originkit
-function Sparkle() {
+// Компонент иконки звёздочки из Originkit - memoized to prevent re-creation
+const Sparkle = memo(function Sparkle() {
   return (
     <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M93.781 51.578C95 50.969 96 49.359 96 48c0-1.375-1-2.969-2.219-3.578 0 0-22.868-1.514-31.781-10.422-8.915-8.91-10.438-31.781-10.438-31.781C50.969 1 49.375 0 48 0s-2.969 1-3.594 2.219c0 0-1.5 22.87-10.406 31.781-8.908 8.913-31.781 10.422-31.781 10.422C1 45.031 0 46.625 0 48c0 1.359 1 2.969 2.219 3.578 0 0 22.873 1.51 31.781 10.422 8.906 8.911 10.406 31.781 10.406 31.781C45.031 95 46.625 96 48 96s2.969-1 3.562-2.219c0 0 1.523-22.871 10.438-31.781 8.913-8.908 31.781-10.422 31.781-10.422Z" />
     </svg>
   );
-}
+});
+
+// Pre-computed sparkle positions to avoid inline style recalculation
+const SPARKLE_POSITIONS = [
+  { x: -2, y: 15, s: 1.1, d: 1 },
+  { x: 20, y: 90, s: 1.3, d: 2 },
+  { x: 50, y: 5, s: 1.2, d: 3 },
+  { x: 80, y: 85, s: 1.0, d: 2 },
+  { x: 102, y: 20, s: 0.9, d: 4 },
+] as const;
 
 function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProps) {
+  // Memoize the sparkle elements to prevent re-creation on every render
+  const sparkles = useMemo(() =>
+    SPARKLE_POSITIONS.map((pos, i) => (
+      <Sparkle
+        key={i}
+        style={{
+          '--x': pos.x,
+          '--y': pos.y,
+          '--s': pos.s,
+          '--d': pos.d,
+        } as React.CSSProperties}
+      />
+    ))
+  , []);
+
   return (
     <section className="relative overflow-hidden pt-8 pb-20 md:pt-50 md:pb-28 flex flex-col items-center text-center px-4">
-      {/* Стили Crystal Glow с единственной базой и анимацией звёздочек */}
-      <style>{`
-        .crystal-glow-container {
-          position: relative;
-          display: inline-block;
-          cursor: pointer;
-          --glare: rgba(255, 255, 255, 0.95);
-          --shadow: var(--color-m3-primaryContainer);
-        }
-
-        .crystal-glow-text-base {
-          position: relative;
-          z-index: 1;
-          color: #ffffff;
-          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.4s ease;
-        }
-
-        .crystal-glow-container:hover .crystal-glow-text-base {
-          transform: translate(3px, -3px);
-          text-shadow:
-            -1px 1px 0px var(--shadow),
-            -2px 2px 0px var(--shadow),
-            -3px 3px 0px var(--shadow),
-            -4px 4px 0px var(--shadow);
-        }
-
-        .crystal-glow-text-glare {
-          position: absolute;
-          inset: 0;
-          z-index: 2;
-          pointer-events: none;
-          background-image: linear-gradient(
-            110deg,
-            transparent 0%,
-            transparent 40%,
-            var(--glare) 50%,
-            transparent 60%,
-            transparent 100%
-          );
-          background-size: 200% 100%;
-          background-position: 160% 0%;
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-          transition: background-position 0.8s ease-in-out;
-        }
-
-        .crystal-glow-container:hover .crystal-glow-text-glare {
-          background-position: -60% 0%;
-        }
-
-        .crystal-glow-container svg {
-          position: absolute;
-          z-index: 3;
-          width: 32px;
-          height: 32px;
-          pointer-events: none;
-          top: calc(var(--y, 50) * 1%);
-          left: calc(var(--x, 0) * 1%);
-          transform: translate(-50%, -50%) scale(0);
-        }
-
-        .crystal-glow-container svg path {
-          fill: var(--color-m3-primary);
-        }
-
-        .crystal-glow-container:hover svg {
-          animation: sparkle 0.75s calc((var(--delay-step, 0.12) * var(--d, 1)) * 1s) both;
-        }
-
-        @keyframes sparkle {
-          0% {
-            transform: translate(-50%, -50%) scale(0);
-          }
-          50% {
-            transform: translate(-50%, -50%) scale(var(--s, 1));
-          }
-          100% {
-            transform: translate(-50%, -50%) scale(0);
-          }
-        }
-
-        .crystal-glow-container svg:nth-of-type(1) { --x: -2; --y: 15; --s: 1.1; --d: 1; }
-        .crystal-glow-container svg:nth-of-type(2) { --x: 20; --y: 90; --s: 1.3; --d: 2; }
-        .crystal-glow-container svg:nth-of-type(3) { --x: 50; --y: 5;  --s: 1.2; --d: 3; }
-        .crystal-glow-container svg:nth-of-type(4) { --x: 80; --y: 85; --s: 1.0; --d: 2; }
-        .crystal-glow-container svg:nth-of-type(5) { --x: 102; --y: 20; --s: 0.9; --d: 4; }
-      `}</style>
-
       {/* Background radial ambient glow */}
       <div
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] md:w-[750px] h-[380px] md:h-[750px] rounded-full -z-10 pointer-events-none"
@@ -127,12 +62,8 @@ function HeroComponent({ onDocsClick, onDownloadClick, engineVersion }: HeroProp
         className="font-display text-3xl sm:text-4xl md:text-6xl leading-tight md:leading-tight text-white tracking-tight max-w-4xl"
       >
         <div className="crystal-glow-container">
-          {/* Звёздочки вокруг заголовка */}
-          <Sparkle />
-          <Sparkle />
-          <Sparkle />
-          <Sparkle />
-          <Sparkle />
+          {/* Звёздочки вокруг заголовка - pre-memoized */}
+          {sparkles}
 
           {/* Единая основа без разнородных цветов подложки */}
           <div className="crystal-glow-text-base">
