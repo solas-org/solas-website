@@ -64,7 +64,7 @@ function useShapeCycle(names: readonly ShapeName[], interval = 3000, offset = 0)
   return names[i % names.length];
 }
 
-const CyclingShape = memo(function CyclingShape({
+export const CyclingShape = memo(function CyclingShape({
   names,
   color,
   interval,

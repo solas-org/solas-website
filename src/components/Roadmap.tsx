@@ -112,7 +112,7 @@ function RoadmapComponent() {
 
   // Shape styles - status-based color, no glow
   const getShapeStyles = useCallback((module: RoadmapModule, isMobile: boolean) => {
-    const baseSize = isMobile ? 36 : 40;
+    const baseSize = isMobile ? 36 : 70;
     return {
       '--m3e-shape-size': `${baseSize}px`,
       width: `${baseSize}px`,
