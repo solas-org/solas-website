@@ -6,8 +6,8 @@
     <meta name="google-site-verification" content="ESSs54c7GJgX2vnmdpsNsnHilBM8gXYL4NR-D2WR68g" />
 
     <title>Solas Game Engine</title>
-    <meta name="title" content="Solas Game Engine — High-Performance C# Engine with Vulkan & Slang" />
-    <meta name="description" content="Solas is a high-performance Data-Oriented C# game engine powered by Vulkan 1.3, Slang shaders, Entity-Data-Logic architecture, and zero-overhead Source Generators." />
+    <meta name="title" content="Solas Game Engine — High-Performance C# Engine for Indie Game Developers" />
+    <meta name="description" content="Solas is a high-performance, open-source game engine for indie developers, built using modern .NET. It combines an intuitive data-oriented approach with an exceptional development experience and an innovative rendering system." />
     <meta name="keywords" content="solas, solas game engine, c# game engine, vulkan engine, slang shaders, entity-data-logic, dot net gamedev, zero gc engine, clustered rendering" />
     <meta name="author" content="solas-org" />
     <meta name="robots" content="index, follow" />
@@ -17,6 +17,22 @@
     <link rel="apple-touch-icon" href="public/logo_icon.svg" />
 
     <link rel="canonical" href="https://solas-org.github.io/solas-website" />
+
+    <!-- Open Graph / Facebook / Telegram / Discord -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Solas Game Engine">
+    <meta property="og:url" content="https://solas-org.github.io/solas-website/">
+    <meta property="og:title" content="Solas Game Engine">
+    <meta property="og:description" content="High-Performance C# Engine for Indie Game Developers">
+    <meta property="og:image" content="https://solas-org.github.io/solas-website/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- X (Twitter) — нужен для отображения крупной картинки -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solas Game Engine">
+    <meta name="twitter:description" content="High-Performance C# Engine for Indie Game Developers">
+    <meta name="twitter:image" content="https://solas-org.github.io/solas-website/preview.png">
 
     <script type="application/ld+json">
     {
@@ -31,7 +47,7 @@
       // Single Page Apps for GitHub Pages: restore redirected path
       (function(l) {
         if (l.search[1] === '/' ) {
-          var decoded = l.search.slice(1).split('&').map(function(s) { 
+          var decoded = l.search.slice(1).split('&').map(function(s) {
             return s.replace(/~and~/g, '&')
           }).join('?');
           window.history.replaceState(null, null,
