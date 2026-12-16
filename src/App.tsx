@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import EdlSandbox from './components/EdlSandbox';
@@ -8,6 +8,7 @@ import SourceGenVisualizer from './components/SourceGenVisualizer';
 import Roadmap from './components/Roadmap';
 import Support from './components/Support';
 import WavyStripes from './components/WavyStripes';
+import EdgeDotsBackground from './components/EdgeDotsBackground';
 
 const DocViewer = React.lazy(() => import('./components/DocViewer'));
 import { initializeTheme, applyThemeProperties } from './lib/theme';
@@ -101,18 +102,19 @@ export default function App() {
   const handleDocsClick = useCallback(() => {
     handleTabChange('docs');
   }, [handleTabChange]);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="min-h-screen bg-[var(--color-m3-background,#0b090f)] text-[var(--color-m3-onBackground,#ede8f5)] selection:bg-m3-primary selection:text-m3-onPrimary relative font-sans overflow-x-clip">
+          <EdgeDotsBackground activeTab={activeTab} contentRef={contentRef} />
 
-
-      <div className="relative z-10 flex flex-col min-h-screen">
-        {/* Navigation Header */}
-        <Header
-          activeTab={activeTab}
-          setActiveTab={handleTabChange}
-          onDownloadClick={handleDownloadTrigger}
-        />
+        <div ref={contentRef} className="relative z-10 flex flex-col min-h-screen">
+          {/* Navigation Header */}
+          <Header
+            activeTab={activeTab}
+            setActiveTab={handleTabChange}
+            onDownloadClick={handleDownloadTrigger}
+          />
 
         {/* Main viewport toggles with smooth non-jerking transitions */}
         <AnimatePresence mode="wait">
