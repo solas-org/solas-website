@@ -93,21 +93,13 @@ function GameCardComponent({ children, className = '', accent = 'primary', id, o
   const handleMouseEnter = useCallback(() => setIsHovered(true), []);
   const handleMouseLeave = useCallback(() => setIsHovered(false), []);
 
-  // Memoize box shadow style
-  const boxShadowStyle = useMemo(() => ({
-    boxShadow: isHovered
-      ? '0 20px 40px -10px rgba(0,0,0,0.4), inset 0 0 15px rgba(255,255,255,0.02)'
-      : '0 10px 30px -10px rgba(0,0,0,0.5)',
-  }), [isHovered]);
-
   return (
     <motion.div
       id={id}
       onClick={onClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      style={boxShadowStyle}
-      className={`relative rounded-2xl m3-glass p-6 overflow-hidden transition-[box-shadow,border-color] duration-300 contain-paint ${className}`}
+      className={`relative rounded-2xl card p-6 overflow-hidden transition-[box-shadow,border-color] duration-300 contain-paint ${className}`}
     >
       {/* Assembly corner brackets matching panel curvature */}
       <div className="absolute inset-0 pointer-events-none z-1">

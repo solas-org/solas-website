@@ -6,6 +6,16 @@ import { EDL_COMPONENTS_POOL } from '../data';
 import GameCard from './GameCard';
 import { EdlEntityStage, ShapeBadge, EmptyStateShape, BitmaskShapes } from './EdlShapes';
 
+// Цвета типов сущности — те же M3-роли, что у кнопок выбора типа сверху:
+// Config -> tertiary, System -> primary, Composition -> secondary.
+// (Классы записаны целиком, чтобы Tailwind их увидел.)
+const ENTITY_STYLE: Record<EntityType | 'Empty', { text: string; chip: string; accent: 'primary' | 'secondary' | 'tertiary' }> = {
+  Empty: { text: 'text-[#cac4d0]', chip: 'text-[#cac4d0] bg-white/5 border-white/10', accent: 'secondary' },
+  Config: { text: 'text-m3-tertiary', chip: 'text-m3-tertiary bg-m3-tertiaryContainer/30 border-m3-tertiary/20', accent: 'tertiary' },
+  System: { text: 'text-m3-primary', chip: 'text-m3-primary bg-m3-primaryContainer/30 border-m3-primary/20', accent: 'primary' },
+  Composition: { text: 'text-m3-secondary', chip: 'text-m3-secondary bg-m3-secondaryContainer/30 border-m3-secondary/20', accent: 'secondary' },
+};
+
 // Memoized component for individual component items to prevent re-renders
 const ComponentItem = memo(function ComponentItem({
   comp,
@@ -221,8 +231,8 @@ function EdlSandboxComponent() {
       label: 'Composition (Data + Logic)',
       isActive: isPresetCompositionActive,
       className: isPresetCompositionActive
-        ? 'bg-teal-500 text-slate-950 font-bold'
-        : 'bg-cyan-950/40 text-cyan-200 hover:bg-cyan-900/60',
+        ? 'bg-m3-secondary text-[color:var(--color-m3-onSecondary,#332D41)] font-bold'
+        : 'bg-m3-secondaryContainer/40 text-[color:var(--color-m3-onSecondaryContainer,#E8DEF8)] hover:bg-m3-secondaryContainer/60',
       onClick: () => loadPreset('Composition'),
     },
   ], [isPresetEmptyActive, isPresetConfigActive, isPresetSystemActive, isPresetCompositionActive, loadPreset]);
@@ -259,7 +269,7 @@ function EdlSandboxComponent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
           {/* TOP LEFT HERO: Visualizer Entity Orb Stage - col-span-7 */}
-          <GameCard id="edl-visualizer-card" accent="secondary" className="lg:col-span-7 min-h-[460px] flex flex-col justify-between items-center text-center relative overflow-hidden p-8">
+          <GameCard id="edl-visualizer-card" accent={ENTITY_STYLE[entityType].accent} className="lg:col-span-7 min-h-[460px] flex flex-col justify-between items-center text-center relative overflow-hidden p-8">
 
             {/* Material Shapes stage: морфящиеся фигуры m3e-shape + спутники под каждый тип сущности */}
             <EdlEntityStage entityType={entityType} componentCount={selectedComponents.length} />
@@ -274,11 +284,7 @@ function EdlSandboxComponent() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <h4 className={`font-display font-bold text-xl ${
-                    entityType === 'Config' ? 'text-m3-tertiary' :
-                    entityType === 'System' ? 'text-m3-primary' :
-                    entityType === 'Composition' ? 'text-teal-400' : 'text-[#cac4d0]'
-                  }`}>
+                  <h4 className={`font-display font-bold text-xl ${ENTITY_STYLE[entityType].text}`}>
                     {entityType === 'Empty' && 'Пустой контейнер Entity'}
                     {entityType === 'Config' && 'Тип определен: CONFIG'}
                     {entityType === 'System' && 'Тип определен: SYSTEM'}
@@ -297,7 +303,7 @@ function EdlSandboxComponent() {
           </GameCard>
 
           {/* TOP RIGHT: Current Entity Attached Components - col-span-5 */}
-          <GameCard id="edl-composition-card" accent="tertiary" className="lg:col-span-5 min-h-[460px] flex flex-col justify-between p-6">
+          <GameCard id="edl-composition-card" accent={entityType === 'Empty' ? 'tertiary' : ENTITY_STYLE[entityType].accent} className="lg:col-span-5 min-h-[460px] flex flex-col justify-between p-6">
             <div className="relative">
               <div className="flex justify-center items-center mb-6">
                 <span className="font-display text-lg text-white">
@@ -342,7 +348,7 @@ function EdlSandboxComponent() {
             {/* Technical Diagnostics Footer */}
             <div className="mt-4 pt-4 flex flex-col items-center justify-center font-mono text-[11px] text-[#cac4d0]">
               <BitmaskShapes items={EDL_COMPONENTS_POOL} selectedIds={selectedIds} />
-              <span className="text-[12px] text-m3-primary font-bold bg-m3-primaryContainer/30 border-2 border-m3-primary/20 px-3 py-1 rounded-lg">
+              <span className={`text-[12px] font-bold border-2 px-3 py-1 rounded-lg transition-colors duration-500 ${ENTITY_STYLE[entityType].chip}`}>
                 BITMASK INDEX: {bitmask.slice(0, 4)} {bitmask.slice(4, 8)} {bitmask.slice(8, 12)}
               </span>
             </div>

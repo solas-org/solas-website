@@ -87,15 +87,35 @@ export const CyclingShape = memo(function CyclingShape({
 
 type StageType = EntityType | 'Empty';
 
+/** M3-роль из темы (CSS-переменная), hex — запасной вариант, если токена нет */
+export const m3 = (role: string, fallback: string) => `var(--color-m3-${role}, ${fallback})`;
+export const mix = (color: string, pct: number, into = 'transparent') => `color-mix(in srgb, ${color} ${pct}%, ${into})`;
+
+/**
+ * Цвета типов сущности — те же роли, что у кнопок выбора типа:
+ *   Config      -> tertiary
+ *   System      -> primary
+ *   Composition -> secondary
+ */
+const TERTIARY = m3('tertiary', '#EFB8C8');
+const PRIMARY = m3('primary', '#D0BCFF');
+const SECONDARY = m3('secondary', '#CCC2DC');
+
 const C = {
-  tertiary: '#EFB8C8',
-  tertiaryLight: '#FFD8E4',
-  tertiaryDeep: '#B58392',
-  primary: '#D0BCFF',
-  primaryLight: '#EADDFF',
-  secondary: '#CCC2DC',
-  teal: '#2DD4BF',
-  tealLight: '#99F6E4',
+  tertiary: TERTIARY,
+  tertiaryLight: mix(TERTIARY, 55, 'white'),
+  tertiaryDeep: mix(TERTIARY, 65, m3('tertiaryContainer', '#633B48')),
+  primary: PRIMARY,
+  primaryLight: mix(PRIMARY, 55, 'white'),
+  primaryDeep: mix(PRIMARY, 65, m3('primaryContainer', '#4F378B')),
+  secondary: SECONDARY,
+  secondaryLight: mix(SECONDARY, 55, 'white'),
+};
+
+const INK = {
+  tertiary: m3('onTertiary', '#492532'),
+  primary: m3('onPrimary', '#381E72'),
+  secondary: m3('onSecondary', '#332D41'),
 };
 
 type SlotTheme = { names: readonly ShapeName[]; color: string; scale: number; opacity: number; interval?: number; offset?: number };
@@ -115,22 +135,22 @@ const THEMES: Record<StageType, Theme> = {
     ink: '#8d8796',
   },
   Config: {
-    back: { names: ['soft-burst', 'flower', 'puffy'], color: 'rgba(239,184,200,0.14)', scale: 1, opacity: 1, interval: 3800 },
-    mid: { names: ['4-leaf-clover', 'puffy', '4-sided-cookie'], color: 'rgba(239,184,200,0.24)', scale: 0.8, opacity: 1, interval: 3200, offset: 500 },
+    back: { names: ['soft-burst', 'flower', 'puffy'], color: mix(C.tertiary, 14), scale: 1, opacity: 1, interval: 3800 },
+    mid: { names: ['4-leaf-clover', 'puffy', '4-sided-cookie'], color: mix(C.tertiary, 24), scale: 0.8, opacity: 1, interval: 3200, offset: 500 },
     core: { names: ['puffy', 'bun', '4-sided-cookie', 'puffy-diamond'], color: C.tertiary, scale: 0.62, opacity: 1, interval: 2800, offset: 900 },
-    ink: '#492532',
+    ink: INK.tertiary,
   },
   System: {
-    back: { names: ['very-sunny', 'sunny'], color: 'rgba(208,188,255,0.13)', scale: 1, opacity: 1, interval: 3600 },
-    mid: { names: ['9-sided-cookie', 'sunny', 'hexagon'], color: 'rgba(208,188,255,0.2)', scale: 0.8, opacity: 1, interval: 3000, offset: 400 },
+    back: { names: ['very-sunny', 'sunny'], color: mix(C.primary, 13), scale: 1, opacity: 1, interval: 3600 },
+    mid: { names: ['9-sided-cookie', 'sunny', 'hexagon'], color: mix(C.primary, 20), scale: 0.8, opacity: 1, interval: 3000, offset: 400 },
     core: { names: ['sunny', '9-sided-cookie', 'very-sunny', 'hexagon'], color: C.primary, scale: 0.62, opacity: 1, interval: 2600, offset: 800 },
-    ink: '#381E72',
+    ink: INK.primary,
   },
   Composition: {
-    back: { names: ['burst', 'soft-burst', 'very-sunny'], color: 'rgba(45,212,191,0.14)', scale: 1, opacity: 1, interval: 3400 },
-    mid: { names: ['flower', '8-leaf-clover', 'soft-burst'], color: 'rgba(45,212,191,0.24)', scale: 0.8, opacity: 1, interval: 3000, offset: 600 },
-    core: { names: ['6-sided-cookie', 'flower', '12-sided-cookie', '7-sided-cookie'], color: C.teal, scale: 0.62, opacity: 1, interval: 2700, offset: 1000 },
-    ink: '#003731',
+    back: { names: ['burst', 'soft-burst', 'very-sunny'], color: mix(C.secondary, 14), scale: 1, opacity: 1, interval: 3400 },
+    mid: { names: ['flower', '8-leaf-clover', 'soft-burst'], color: mix(C.secondary, 24), scale: 0.8, opacity: 1, interval: 3000, offset: 600 },
+    core: { names: ['6-sided-cookie', 'flower', '12-sided-cookie', '7-sided-cookie'], color: C.secondary, scale: 0.62, opacity: 1, interval: 2700, offset: 1000 },
+    ink: INK.secondary,
   },
 };
 
@@ -256,7 +276,7 @@ function Decor({ type }: { type: StageType }) {
       return (
         <>
           <Satellite key="s1" radius={0.5} size={0.26} angle={-42} spin={-7}>
-            <CyclingShape names={['sunny', 'very-sunny']} color={C.secondary} interval={3200} />
+            <CyclingShape names={['sunny', 'very-sunny']} color={C.primaryDeep} interval={3200} />
           </Satellite>
           <Satellite key="s2" radius={0.48} size={0.19} angle={140} spin={6} delay={0.1}>
             <CyclingShape names={['very-sunny', 'sunny']} color={C.primaryLight} interval={3200} offset={800} />
@@ -278,10 +298,10 @@ function Decor({ type }: { type: StageType }) {
             <CyclingShape names={['sunny', '9-sided-cookie', 'sunny', 'very-sunny']} color={C.primary} interval={2400} offset={600} />
           </Satellite>
           <Satellite key="m3" radius={0.5} size={0.06} orbit={-18} angle={90} delay={0.2}>
-            <M3Shape name="circle" color={C.teal} />
+            <M3Shape name="circle" color={C.secondary} />
           </Satellite>
           <Satellite key="m4" radius={0.5} size={0.09} orbit={-18} angle={270} spin={5} delay={0.25}>
-            <CyclingShape names={['4-leaf-clover', 'diamond', '4-leaf-clover']} color={C.tealLight} interval={2000} />
+            <CyclingShape names={['4-leaf-clover', 'diamond', '4-leaf-clover']} color={C.secondaryLight} interval={2000} />
           </Satellite>
         </>
       );
@@ -321,7 +341,7 @@ export const EdlEntityStage = memo(function EdlEntityStage({
   }, [componentCount, kick, reduced]);
 
   return (
-    <motion.div animate={kick} className="relative w-60 h-60 mt-15 mx-auto z-10" id="orb-visualizer-container">
+    <motion.div animate={kick} className="relative w-60 h-60 my-4 mx-auto z-10" id="orb-visualizer-container">
       <Slot theme={theme.back} spinSec={44} z={1} />
       <Slot theme={theme.mid} spinSec={-30} z={2} />
       <Slot theme={theme.core} spinSec={70} z={3} />
@@ -332,7 +352,7 @@ export const EdlEntityStage = memo(function EdlEntityStage({
 
       {/* иконка + подпись по центру ядра */}
       <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="wait">
           <motion.div
             key={entityType}
             className="flex flex-col items-center"
