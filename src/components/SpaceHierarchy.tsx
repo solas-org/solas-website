@@ -138,7 +138,7 @@ function SpaceHierarchyComponent() {
           {activeTab === 'spaces' ? (
             <>
               {/* Space Map Panel (Interactive Card) - col-span-7 */}
-              <GameCard id="space-isolation-card" accent="tertiary" className="lg:col-span-7 min-h-[720px] flex flex-col justify-between">
+              <GameCard id="space-isolation-card" accent="tertiary" className="lg:col-span-7 min-h-[500px] flex flex-col justify-between">
                 <div>
                   <div className="flex justify-center items-center mb-6">
                     <span className="font-display text-lg text-white">
@@ -299,58 +299,10 @@ function SpaceHierarchyComponent() {
                     </span>
                   </div>
 
-                  {/* Dynamic diagnosis based on active space selection */}
-                  <div className="p-4 bg-white/3 rounded-2xl mb-5 space-y-3.5">
-                    <div>
-                      <span className="text-[10px] font-mono text-[#918d96] block uppercase">Выбранная локация:</span>
-                      <span className="text-sm font-semibold text-white">
-                        {spaceNodes.find(n => n.id === selectedSpaceId)?.name}
-                      </span>
-                    </div>
 
-                    <div>
-                      <span className="text-[10px] font-mono text-[#918d96] block uppercase">Доступные Пространства:</span>
-                      <div className="flex flex-wrap gap-1 mt-1">
-                        {spaceNodes.map(node => (
-                          accessibilityMap[node.id] && (
-                            <span key={node.id} className="text-[11px] font-mono px-2 py-0.5 bg-[#4f378b]/20 text-m3-primary rounded-full flex items-center gap-1">
-                              <Unlock className="w-2.5 h-2.5 text-[#a855f7]" />
-                              {node.id === 'global-space' ? 'Global' : node.name.split(' ')[0]}
-                            </span>
-                          )
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <span className="text-[10px] font-mono text-[#918d96] block uppercase">Заблокированные ветки:</span>
-                      <div className="flex flex-wrap gap-1 mt-1">
-                        {spaceNodes.map(node => (
-                          !accessibilityMap[node.id] && (
-                            <span key={node.id} className="text-[11px] font-mono px-2 py-0.5 bg-red-950/20 text-red-400 rounded-full flex items-center gap-1">
-                              <Lock className="w-2.5 h-2.5" />
-                              {node.name.split(' ')[0]}
-                            </span>
-                          )
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <span className="text-[10px] font-mono text-[#918d96] block uppercase">Сущности внутри лога:</span>
-                      <div className="grid grid-cols-1 gap-1.5 mt-1.5">
-                        {spaceNodes.find(n => n.id === selectedSpaceId)?.entities.map(ent => (
-                          <div key={ent} className="text-xs font-mono p-1.5 bg-black/30 rounded-lg text-white border-2 border-white/5 flex items-center justify-between">
-                            <span>{ent}</span>
-                            <span className="text-[9px] text-m3-tertiary uppercase font-bold tracking-wider">Registered</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
 
                   {/* Summary info texts */}
-                  <div className="space-y-4 text-xs text-[#cac4d0]">
+                  <div className="space-y-4 text-sm text-[#cac4d0]">
                     <p className="leading-relaxed">
                       1. Пространства в рантайме ведут себя как <strong>модификаторы доступа в C#</strong>.
                     </p>
@@ -363,7 +315,7 @@ function SpaceHierarchyComponent() {
                   </div>
                 </div>
 
-                <div className="bg-m3-tertiaryContainer/20 p-4 rounded-2xl border-2 border-m3-tertiary/25 text-xs text-m3-onTertiaryContainer flex gap-3 mt-6">
+                <div className="bg-m3-tertiaryContainer/20 p-4 rounded-2xl border-2 border-m3-tertiary/25 text-sm text-m3-onTertiaryContainer flex gap-3 mt-6">
                   <p>
                     <strong>Аналогия доступа:</strong> Global Space функционирует как <code>public</code>, в то время как Local Space действует как <code>protected</code> в вертикали вашей иерархии!
                   </p>
@@ -402,13 +354,9 @@ function SpaceHierarchyComponent() {
                         )}
 
                         <div className="flex items-center justify-between z-10">
-                          <span className="font-mono text-xs font-bold text-white">
+                          <span className={`font-mono text-xs font-bold text-white px-3 py-1 rounded-full ${node.category === 'Logic' ? 'bg-m3-primaryContainer/50' : 'bg-m3-tertiaryContainer/50'
+                            }`}>
                             {node.name}
-                          </span>
-                          <span className={`text-xs font-mono px-2 py-0.5 rounded-full ${
-                            node.category === 'Logic' ? 'bg-m3-primaryContainer text-m3-onPrimaryContainer' : 'bg-m3-tertiaryContainer text-m3-onTertiaryContainer'
-                          }`}>
-                            {node.category}
                           </span>
                         </div>
 
@@ -438,7 +386,7 @@ function SpaceHierarchyComponent() {
                         {node.injectedFrom && (
                           <div className="mt-2 text-[9px] text-[#ccc2dc] font-mono z-10 flex items-center gap-1">
                             <ArrowRight className="w-3 h-3 text-m3-primary" />
-                            <span>Зависит от: {node.injectedFrom}</span>
+                            <span>{node.injectedFrom}</span>
                           </div>
                         )}
                       </div>
@@ -448,13 +396,13 @@ function SpaceHierarchyComponent() {
 
                 {/* Control Action Trigger */}
                 <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-between border-t border-white/5 pt-5 z-10">
-                  <div className="text-xs text-[#cac4d0] font-sans">
+                  <div className="text-s text-[#cac4d0] font-sans">
                     {injectStatus === 'idle' && 'Нажмите кнопку для симуляции связывания...'}
                     {injectStatus === 'running' && 'Идёт линковка C# Source-генератором...'}
                     {injectStatus === 'failed' && (
                       <span className="text-red-400 font-semibold flex items-center gap-1.5">
                         <AlertCircle className="w-4 h-4" />
-                        Сбой: FeedbackUiSystem не найден!
+                        Сбой: InventoryData не найден!
                       </span>
                     )}
                   </div>
@@ -481,7 +429,7 @@ function SpaceHierarchyComponent() {
                       </span>
                     </div>
 
-                  <div className="space-y-4 text-xs text-[#cac4d0] leading-relaxed">
+                  <div className="space-y-4 text-sm text-[#cac4d0] leading-relaxed">
                     <p>
                       Вместо медленного рантайм-контейнера на рефлексии (Zenject, Extenject), Solas компилирует биндинг до запуска игры.
                     </p>
@@ -499,7 +447,7 @@ function SpaceHierarchyComponent() {
                   </div>
                 </div>
 
-                <div className="bg-blue-950/20 border-2 border-blue-500/20 p-4 rounded-2xl text-xs text-[#93c5fd] flex gap-3 mt-6">
+                <div className="bg-blue-950/20 border-2 border-blue-500/20 p-4 rounded-2xl text-sm text-[#93c5fd] flex gap-3 mt-6">
                   <p>
                     <strong>Безопасность сборки:</strong> движок запретит билд и тестирование игры, если зависимости не найдены
                   </p>

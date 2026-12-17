@@ -6,16 +6,16 @@ import remarkCodeGroup from '../lib/remarkCodeGroup';
 import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
 import { getHighlighter } from '../lib/shikiHighlighter';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Compass, 
-  Cpu, 
-  Network, 
-  Search, 
-  Check, 
-  BookOpen, 
-  Menu, 
-  X, 
-  ChevronRight, 
+import {
+  Compass,
+  Cpu,
+  Network,
+  Search,
+  Check,
+  BookOpen,
+  Menu,
+  X,
+  ChevronRight,
   ChevronDown,
   ArrowRight
 } from 'lucide-react';
@@ -214,8 +214,8 @@ function DocViewerComponent() {
     const query = searchQuery.toLowerCase();
 
     return categories.map(cat => {
-      const matchedPages = cat.pages.filter(page => 
-        page.title.toLowerCase().includes(query) || 
+      const matchedPages = cat.pages.filter(page =>
+        page.title.toLowerCase().includes(query) ||
         page.id.toLowerCase().includes(query)
       );
 
@@ -301,14 +301,14 @@ function DocViewerComponent() {
 
             {/* Search bar input */}
             <div className="relative mb-4" id="docs-search-wrapper">
-              <Search className="absolute left-3 top-2.5 w-4 h-4 text-neutral-500" />
+              <Search className="absolute left-3 top-3 w-4 h-4 text-neutral-500" />
               <input
                 id="docs-search-input"
                 type="text"
                 placeholder="Поиск разделов..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-black/40 border border-white/5 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-m3-primary/30 transition-all font-sans text-white focus:ring-1 focus:ring-m3-primary/20"
+                className="w-full pl-9 pr-3.5 py-2 rounded-full bg-black/40 border-2 border-white/5 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-m3-primary/30 transition-all font-sans text-white "
               />
             </div>
 
@@ -327,7 +327,7 @@ function DocViewerComponent() {
                       {/* Category item header toggler */}
                       <button
                         onClick={() => toggleCategory(cat.category)}
-                        className="w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white hover:text-m3-primary transition-all p-1.5 cursor-pointer rounded-lg hover:bg-white/2"
+                        className="w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white hover:text-m3-primary transition-all p-1.5 cursor-pointer rounded-lg hover:bg-white/5"
                       >
                         <span className="flex items-center gap-2">
                           {getCategoryIcon(cat.icon)}
@@ -353,8 +353,8 @@ function DocViewerComponent() {
                                 onClick={() => handleSelectPage(page)}
                                 className={`w-full text-left py-2.5 px-3 rounded-xl text-xs transition-all duration-200 flex items-center cursor-pointer select-none ${
                                   isActive
-                                    ? 'bg-gradient-to-r from-m3-primaryContainer/80 to-m3-primaryContainer/40 text-white font-semibold shadow-md border-2 border-m3-primary/30'
-                                    : 'text-[#cac4d0] hover:text-white hover:bg-white/8 hover:translate-x-0.5 border-2 border-transparent'
+                                    ? 'bg-linear-to-r from-m3-primaryContainer/80 to-m3-secondaryContainer/80 text-white font-semibold'
+                                    : 'text-[#cac4d0] hover:text-white hover:bg-white/8 hover:translate-x-0.5'
                                 }`}
                               >
                                 {isActive && (

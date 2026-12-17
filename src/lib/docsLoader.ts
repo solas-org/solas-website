@@ -21,7 +21,7 @@ const markdownCache = new Map<string, string>();
  * 3. Default: ${import.meta.env.BASE_URL}docs (local site hosting)
  */
 export function getDocsBaseUrl(): string {
-  window.__SOLAS_DOCS_URL__ = "https://raw.githubusercontent.com/solas-org/solas/master/Docs/Ru";
+  window.__SOLAS_DOCS_URL__ = "https://raw.githubusercontent.com/solas-org/solas/master/docs/Ru";
   if (typeof window !== 'undefined' && window.__SOLAS_DOCS_URL__) {
     return window.__SOLAS_DOCS_URL__.replace(/\/$/, '');
   }

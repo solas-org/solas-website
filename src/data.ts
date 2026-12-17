@@ -37,7 +37,7 @@ export const ROADMAP_MODULES: RoadmapModule[] = [
     status: 'completed',
     description: 'Генерация сериализации, файлов настроек движка, высоко производительных update runners',
     tags: ['.NET 10','Source Generators']
-  },  
+  },
   {
     id: 'build',
     title: 'Build',
@@ -132,15 +132,12 @@ export const SPACE_NODES: SpaceNode[] = [
 ];
 
 export const DEPENDENCY_NODES: DependencyInjectNode[] = [
-  { id: 'player-entity', name: 'Player Entity', category: 'Data', injectType: 'Inject', status: 'valid' },
+  { id: 'player-entity', name: 'PlayerData', category: 'Data', injectType: 'Inject', status: 'valid' },
   { id: 'input-service', name: 'InputService', category: 'Logic', injectType: 'AutoInject', status: 'valid' },
-  { id: 'calc-matrix', name: 'TransformSystem', category: 'Logic', injectType: 'AutoInject', status: 'valid' },
-  { id: 'movement-logic', name: 'MovementLogic', category: 'Logic', injectType: 'AutoInject', status: 'valid', injectedFrom: 'input-service' },
-  { id: 'player-health', name: 'HealthData', category: 'Data', injectType: 'Inject', status: 'valid' },
-  { id: 'combat-logic', name: 'CombatLogic', category: 'Logic', injectType: 'AutoInject', status: 'valid', injectedFrom: 'player-health' },
+  { id: 'movement-logic', name: 'MovementLogic', category: 'Logic', injectType: 'AutoInject', status: 'valid', injectedFrom: 'InputService' },
+  { id: 'combat-logic', name: 'CombatLogic', category: 'Logic', injectType: 'AutoInject', status: 'valid', injectedFrom: 'PlayerData' },
   { id: 'inventory-data', name: 'InventoryData', category: 'Data', injectType: 'Inject', status: 'valid' },
-  { id: 'missing-ui-system', name: 'FeedbackUiSystem', category: 'Logic', injectType: 'AutoInject', status: 'missing' }
+  { id: 'missing-inventory', name: 'FeedbackUiSystem', category: 'Logic', injectType: 'AutoInject', injectedFrom: 'InventoryData', status: 'missing' }
 ];
 
 export const FALLBACK_MARKDOWN: Record<string, string> = {}
-

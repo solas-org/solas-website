@@ -274,8 +274,8 @@ function SourceGenVisualizerComponent() {
                           {f.icon}
                         </div>
                         <div>
-                          <h4 className="font-sans font-extrabold text-sm">{f.title}</h4>
-                          <p className="text-[11px] opacity-80 mt-0.5">{f.shortDesc}</p>
+                          <h4 className="font-sans font-extrabold text-m">{f.title}</h4>
+                          <p className="text-sm opacity-80 mt-0.5">{f.shortDesc}</p>
                         </div>
                       </div>
                     </button>
@@ -296,7 +296,7 @@ function SourceGenVisualizerComponent() {
 
                   <ul className="space-y-2.5">
                     {activeFeature.details.map((detail, idx) => (
-                      <li key={idx} className="text-xs text-[#cac4d0] flex items-start gap-2.5 leading-relaxed">
+                      <li key={idx} className="text-sm text-[#cac4d0] flex items-start gap-2.5 leading-relaxed">
                         <span className="w-4 h-4 shrink-0 mt-0.5">•</span>
                         <span>{detail}</span>
                       </li>
@@ -341,10 +341,10 @@ function SourceGenVisualizerComponent() {
               <div className="grid grid-cols-1 md:grid-cols-11 gap-2 items-center mb-3 py-4 bg-[var(--color-m3-surface,#141218)]/50 rounded-2xl px-4 text-center">
 
                 {/* Node 1: Clear C# code input */}
-                <div className="md:col-span-3 p-2.5 rounded-xl bg-white/3 border-2 border-white/5 flex flex-col items-center">
+                <div className="md:col-span-3 p-2.5 rounded-xl bg-white/3 flex flex-col items-center">
                   <FileText className="w-6 h-6 text-slate-300 mb-1" />
                   <span className="text-[10px] font-mono font-bold block text-white">Чистый C# класс</span>
-                  <span className="text-[8.5px] font-mono text-slate-500 mt-0.5">Разработчик пишет</span>
+                  <span className="text-[8.5px] font-mono text-slate-300 mt-0.5">Разработчик пишет</span>
                 </div>
 
                 {/* Arrow 1 */}
@@ -353,13 +353,13 @@ function SourceGenVisualizerComponent() {
                 </div>
 
                 {/* Node 2: Generator Parser */}
-                <div className="md:col-span-3 p-2.5 rounded-xl bg-m3-primaryContainer/20 border-2 border-m3-primary/30 flex flex-col items-center relative overflow-hidden">
+                <div className="md:col-span-3 p-2.5 rounded-xl bg-m3-primaryContainer/20 flex flex-col items-center relative overflow-hidden">
                   {isCompiling && (
                     <div className="absolute inset-0 bg-m3-primary/10 animate-pulse" />
                   )}
                   <Cpu className="w-6 h-6 text-m3-primary mb-1 animate-pulse" />
                   <span className="text-[10px] font-mono font-bold block text-m3-primary">Solas Generator</span>
-                  <span className="text-[8.5px] font-mono text-[#ccc2dc] mt-0.5">Парсит AST-дерево</span>
+                  <span className="text-[8.5px] font-mono text-m3-onPrimaryContainer mt-0.5">Парсит AST-дерево</span>
                 </div>
 
                 {/* Arrow 2 */}
@@ -368,21 +368,20 @@ function SourceGenVisualizerComponent() {
                 </div>
 
                 {/* Node 3: Optimised Code Output */}
-                <div className="md:col-span-3 p-2.5 rounded-xl bg-emerald-950/20 border-2 border-emerald-500/20 flex flex-col items-center">
-                  <Binary className="w-6 h-6 text-emerald-400 mb-1" />
-                  <span className="text-[10px] font-mono font-bold block text-emerald-300">Финальный Код</span>
-                  <span className="text-[8.5px] font-mono text-emerald-500/70 mt-0.5">Оптимизация 100%</span>
+                <div className="md:col-span-3 p-2.5 rounded-xl bg-m3-tertiaryContainer/20 flex flex-col items-center">
+                  <Binary className="w-6 h-6 text-m3-onTertiaryContainer mb-1" />
+                  <span className="text-[10px] font-mono font-bold block text-m3-tertiary">Финальный Код</span>
+                  <span className="text-[8.5px] font-mono text-onTertiaryContainer/70 mt-0.5">Оптимизация 100%</span>
                 </div>
 
               </div>
 
               {/* Dual Code Panel comparison layout - Stacked horizontal 2-row format */}
-              <div className="flex flex-col gap-4 flex-1">
+              <div className="flex flex-col gap-4 flex-1 ">
 
                 {/* Visualizer C# Source Code tab (Row 1) */}
-                <div className="flex flex-col rounded-2xl overflow-hidden bg-[var(--color-m3-surface,#141218)]/85 backdrop-blur-md relative group/code">
-
-                  <div className="bg-[var(--color-m3-surface,#1c1a22)] px-3.5 py-2 border-b border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400 select-none pr-10">
+                <div className="flex flex-col rounded-2xl bg-black relative group/code">
+                  <div className="bg-m3-primaryContainer/30 px-3.5 py-2 flex items-center justify-between text-xs font-mono select-none rounded-2xl">
                     <span className="flex items-center gap-2">
                       <FileText className="w-3.5 h-3.5 text-m3-primary" />
                       CleanCode.cs
@@ -390,23 +389,23 @@ function SourceGenVisualizerComponent() {
                     <span className="text-m3-primary font-bold">исходный код разработчика</span>
                   </div>
                   <div
-                    className="p-4 overflow-x-auto text-[11.5px] font-mono leading-relaxed max-h-[190px] overflow-y-auto scrollbox min-h-[180px] [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:!m-0 [&_pre]:!border-0 [&_code]:!bg-transparent selection:bg-m3-primary/30 selection:text-white"
+                    className="p-4 overflow-x-auto text-[11.5px] font-mono leading-relaxed overflow-y-auto scrollbox h-55 [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:!m-0 [&_pre]:!border-0 [&_code]:!bg-transparent selection:bg-m3-primary/20 selection:text-white"
                     dangerouslySetInnerHTML={{ __html: highlighted.sourceHtml }}
                   />
                 </div>
 
                 {/* Visualizer C# Generated Code output (Row 2) */}
-                <div className="flex flex-col rounded-2xl overflow-hidden bg-[var(--color-m3-surface,#141218)]/90 backdrop-blur-md relative group/code">
+                <div className="flex flex-col rounded-2xl bg-black relative group/code">
 
-                  <div className="bg-[var(--color-m3-surface,#1c1a22)] px-3.5 py-2 border-b border-emerald-500/15 flex items-center justify-between text-[11px] font-mono text-slate-400 select-none pr-10">
+                  <div className="rounded-2xl bg-m3-tertiaryContainer/30 px-3.5 py-2 flex items-center justify-between text-xs font-mono select-none">
                     <span className="flex items-center gap-2">
-                      <Binary className="w-3.5 h-3.5 text-emerald-400" />
+                      <Binary className="w-3.5 h-3.5 text-m3-tertiary" />
                       GeneratedCode.g.cs
                     </span>
-                    <span className="text-emerald-400 font-bold">сгенерированный код (0ms)</span>
+                    <span className="text-m3-onTertiaryContainer font-bold">сгенерированный код (0ms)</span>
                   </div>
                   <div
-                    className="p-4 overflow-x-auto text-[11.5px] font-mono leading-relaxed max-h-[350px] overflow-y-auto scrollbox min-h-[260px] [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:!m-0 [&_pre]:!border-0 [&_code]:!bg-transparent selection:bg-emerald-500/30 selection:text-white"
+                    className="p-4 overflow-x-auto text-[11.5px] font-mono leading-relaxed h-80 overflow-y-auto scrollbox [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:!m-0 [&_pre]:!border-0 [&_code]:!bg-transparent selection:bg-m3-tertiary/20 selection:text-white"
                     dangerouslySetInnerHTML={{ __html: highlighted.generatedHtml }}
                   />
                 </div>

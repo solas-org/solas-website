@@ -31,7 +31,7 @@ function WavyStripesComponent({
       ([entry]) => {
         setIsInView(entry.isIntersecting);
       },
-      { rootMargin: '120px' }
+      { rootMargin: '220px' }
     );
 
     observer.observe(el);
@@ -71,9 +71,13 @@ function WavyStripesComponent({
   }, [isInView, speed]);
 
   // Generate path data based on container width for optimal rendering
+  // Extend path beyond container width by animation distance (180 user units = 2 segments)
+  // plus viewBox extension (270 user units = 3 segments) = 450 user units = 5 segments total
+  // to ensure seamless looping when wave reaches right edge
   const pathData = useCallback(() => {
     const width = containerWidth || 2160;
-    const segments = Math.ceil(width / 90);
+    const extraSegments = 5; // animation moves 180 + viewBox extends 270 = 450 user units = 5 segments
+    const segments = Math.ceil(width / 90) + extraSegments;
     let d = 'M0 40';
     for (let i = 1; i <= segments; i++) {
       const x = i * 90;
@@ -92,7 +96,7 @@ function WavyStripesComponent({
       <svg
         ref={svgRef}
         className="w-full h-full absolute left-0"
-        viewBox={`0 0 ${containerWidth || 2160} 80`}
+        viewBox={`0 0 ${(containerWidth || 2160) + 270} 80`}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"

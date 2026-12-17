@@ -43,7 +43,7 @@ const ComponentItem = memo(function ComponentItem({
       <button
         onClick={onAdd}
         disabled={isAdded}
-        className={`text-left p-3 rounded-2xl text-xs flex flex-col justify-between transition-all w-full ${!isAdded ? 'group' : ''} ${
+        className={`text-left p-3 rounded-2xl text-sm flex flex-col justify-between transition-all w-full ${!isAdded ? 'group' : ''} ${
           isAdded
             ? 'text-[#cac4d0]/40 cursor-not-allowed opacity-50 pointer-events-none'
             : accentColor === 'tertiary'
@@ -53,10 +53,10 @@ const ComponentItem = memo(function ComponentItem({
       >
         <div className="flex items-center justify-between w-full mb-1 gap-2">
           <ShapeBadge kind={comp.type === 'data' ? 'data' : 'logic'} hovered={hovered && !isAdded} sizeRem={1.5} dim={isAdded} />
-          <span className="font-mono font-bold text-white text-xs mr-auto">{comp.name}</span>
+          <span className="font-mono font-bold text-white text-sm mr-auto">{comp.name}</span>
           <Plus className={`w-4 h-4 shrink-0 transition-opacity ${accentColor === 'tertiary' ? 'text-m3-tertiary' : 'text-m3-primary'} ${!isAdded ? 'group-hover:opacity-100 opacity-0' : 'opacity-0'}`} />
         </div>
-        <span className="text-[10px] text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
+        <span className="text-xs text-[#cac4d0] opacity-80 leading-snug line-clamp-2">{comp.description}</span>
       </button>
       {!isAdded && (
         <div className="absolute inset-0 -m-3 pointer-events-none">
@@ -91,7 +91,7 @@ const SelectedComponentItem = memo(function SelectedComponentItem({
       className="mb-2"
     >
       <div
-        className={`p-3 mx-1 border-2 border-dashed rounded-xl flex items-center justify-between text-xs font-mono font-medium ${
+        className={`p-3 mx-1 rounded-xl flex items-center justify-between text-xs font-mono font-medium ${
           comp.type === 'data'
             ? 'bg-m3-tertiaryContainer/25 border-m3-tertiary/35 text-m3-onTertiaryContainer'
             : 'bg-m3-primaryContainer/25 border-m3-primary/35 text-m3-onPrimaryContainer'
@@ -367,7 +367,7 @@ function EdlSandboxComponent() {
 
               {/* Data Column */}
               <div className="space-y-3">
-                <span className="text-xs font-mono tracking-wider uppercase text-m3-onTertiaryContainer font-bold block mb-2 text-center bg-m3-tertiaryContainer/40 rounded-full py-1">
+                <span className="text-xs font-sans tracking-wider uppercase text-m3-onTertiaryContainer font-bold block mb-2 text-center bg-m3-tertiaryContainer/40 rounded-full py-1">
                   Любые данные
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -386,7 +386,7 @@ function EdlSandboxComponent() {
 
               {/* Logic Column */}
               <div className="space-y-3">
-                <span className="text-xs font-mono tracking-wider uppercase text-m3-onPrimaryContainer font-bold block mb-2 text-center bg-m3-primaryContainer/40 rounded-full py-1">
+                <span className="text-xs font-sans tracking-wider uppercase text-m3-onPrimaryContainer font-bold block mb-2 text-center bg-m3-primaryContainer/40 rounded-full py-1">
                   Игровая логика
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
